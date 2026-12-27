@@ -1,36 +1,16 @@
-# My projects
+# Project Board
 
 내가 만드는 도구와 기록을 한곳에.
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <br><a href="https://github.com/AdamHajinJoo/Weekcanvas"><img src="assets/weekcanvas.png" width="96" alt="Weekcanvas"></a><br><br>
-      <a href="https://github.com/AdamHajinJoo/Weekcanvas"><strong>Weekcanvas</strong></a><br>
-      Mac용 주간 캘린더 · 루틴과 할 일<br><br>
-      <sub>PRIVATE · HTML</sub><br><br>
-    </td>
-    <td width="50%" align="center">
-      <br><a href="https://github.com/AdamHajinJoo/MissionAlarm"><img src="assets/missionalarm.png" width="96" alt="MissionAlarm"></a><br><br>
-      <a href="https://github.com/AdamHajinJoo/MissionAlarm"><strong>MissionAlarm</strong></a><br>
-      미션을 완료해야 꺼지는 기상 알람<br><br>
-      <sub>PRIVATE · KOTLIN</sub><br><br>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <br><a href="https://github.com/AdamHajinJoo/Sift"><img src="assets/sift.png" width="96" alt="Sift"></a><br><br>
-      <a href="https://github.com/AdamHajinJoo/Sift"><strong>Sift</strong></a><br>
-      YouTube 좋아요 기록 정리와 회고<br><br>
-      <sub>PRIVATE · HTML</sub><br><br>
-    </td>
-    <td width="50%" align="center">
-      <br><a href="https://github.com/AdamHajinJoo/quran-korean"><img src="assets/quran.png" width="96" alt="꾸란"></a><br><br>
-      <a href="https://github.com/AdamHajinJoo/quran-korean"><strong>꾸란</strong></a><br>
-      꾸란 의미의 현대 한국어 해역<br><br>
-      <sub>PRIVATE · PYTHON</sub><br><br>
-    </td>
-  </tr>
-</table>
+[프로젝트 보드 열기 ↗](https://adamhajinjoo.github.io/ProjectBoard/)
 
-[전체 저장소 보기](https://github.com/AdamHajinJoo?tab=repositories)
+<table>
+<tr>
+<td width="50%" align="center"><br><a href="https://adamhajinjoo.github.io/quran-korean-reader/"><img src="assets/quran.png" width="82" alt=""><br><br><strong>꾸란 의미의 한국어 새번역</strong></a><br>한국어 해역과 아랍어 원문을 나란히 읽을 수 있어요.<br><br><sub>웹 리더 · 비밀번호 필요</sub><br><br></td>
+<td width="50%" align="center"><br><img src="assets/weekcanvas.png" width="82" alt=""><br><br><strong>Weekcanvas</strong><br>Mac용 주간 캘린더 · 루틴과 할 일<br><br><sub>macOS · 공개 예정</sub><br><br></td>
+</tr>
+<tr>
+<td width="50%" align="center"><br><img src="assets/missionalarm.png" width="82" alt=""><br><br><strong>기상</strong><br>미션을 완료해야 꺼지는 기상 알람<br><br><sub>Android · 공개 예정</sub><br><br></td>
+<td width="50%" align="center"><br><img src="assets/sift.png" width="82" alt=""><br><br><strong>Sift</strong><br>YouTube 좋아요 기록 정리와 회고<br><br><sub>웹 앱 · 공개 예정</sub><br><br></td>
+</tr>
+</table>
