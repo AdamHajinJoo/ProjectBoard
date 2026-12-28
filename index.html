@@ -30,6 +30,12 @@ h1{font-size:clamp(35px,5vw,54px);font-weight:730;letter-spacing:-.055em;margin:
 .sort button:hover:enabled{color:var(--ink)}
 .sort button[aria-pressed=true]{background:var(--hover);color:var(--ink);font-weight:600}
 .sort button:disabled{opacity:.5;cursor:default}
+.notice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;margin-bottom:14px;padding:13px 19px;border:1px solid var(--line);border-left:4px solid #e5a000;border-radius:11px;background:var(--panel);font-size:14px;word-break:keep-all}
+.notice[hidden]{display:none}
+.notice p{margin:0}
+.notice span{display:flex;flex-wrap:wrap;gap:4px 16px}
+.notice .admin{color:var(--muted);font-size:13px}
+.notice a{color:inherit;text-underline-offset:3px}
 .counter b{font-size:16px;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .card{display:flex;flex-direction:column;min-height:228px;padding:23px 25px 18px;background:var(--panel);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:background .15s,border-color .15s,transform .15s}
@@ -81,6 +87,7 @@ footer a{color:inherit;text-underline-offset:3px}
 <nav class="nav"><button class="control" id="theme" aria-label="화면 테마 변경" title="화면 테마 변경"><svg><use href="#sun"/></svg><span id="theme-label">자동</span></button><a class="control" href="https://github.com/AdamHajinJoo?tab=repositories" target="_blank" rel="noopener noreferrer"><svg><use href="#github"/></svg><span>전체 저장소</span></a></nav>
 </header>
 <main><div class="intro"><div><div class="eyebrow">ADAM'S WORKSPACE</div><h1>My projects</h1><p>내가 만드는 도구와 기록을 한곳에.</p></div><div class="overview"><div class="counter"><b>5</b>개 프로젝트 · 공개 예정 3개</div><div class="sort" role="group" aria-label="정렬"><button type="button" data-sort="recent" aria-pressed="false" disabled>최근 커밋순</button><button type="button" data-sort="name" aria-pressed="false">가나다순</button></div></div></div>
+<div class="notice" id="token-notice" role="status" hidden><p></p><span class="admin">관리자용 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">토큰 갱신 ↗</a><a href="https://github.com/AdamHajinJoo/ProjectBoard/settings/secrets/actions/BOARD_TOKEN" target="_blank" rel="noopener noreferrer">토큰 저장 ↗</a></span></div>
 <section class="grid" aria-label="사이드 프로젝트">
 <a class="card" href="https://adamhajinjoo.github.io/quran-korean-reader/" data-repo="AdamHajinJoo/quran-korean-reader"><div class="card-top"><span class="icon "><img src="assets/quran.png" alt=""></span><span class="private">비밀번호 필요</span></div>
 <div class="card-body"><h2>꾸란 의미의 한국어 새번역</h2><p class="desc">한국어 해역과 아랍어 원문을 나란히 읽을 수 있어요.</p></div>
@@ -109,7 +116,8 @@ theme.addEventListener('click',()=>{mode=modes[(modes.indexOf(mode)+1)%modes.len
 
 // 정렬: 마지막 커밋(푸시) 시각은 .github/workflows/commit-times.yml이 GitHub에서 읽어 board-data 브랜치에 올린다.
 // data-repo가 없는 카드(비밀 칸)는 정렬하지 않고 항상 맨 뒤에 둔다.
-const TIMES_URL='https://raw.githubusercontent.com/AdamHajinJoo/ProjectBoard/board-data/commits.json';
+const DATA_URL='https://raw.githubusercontent.com/AdamHajinJoo/ProjectBoard/board-data/';
+const load=file=>fetch(DATA_URL+file).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 const grid=document.querySelector('.grid'), cards=[...grid.querySelectorAll('[data-repo]')], pinned=[...grid.children].filter(c=>!cards.includes(c)), sortButtons=[...document.querySelectorAll('[data-sort]')];
 const title=c=>c.querySelector('h2').textContent, byName=(a,b)=>title(a).localeCompare(title(b),'ko');
 let sort='recent', times=null;
@@ -123,7 +131,17 @@ function arrange(){
 }
 for(const b of sortButtons)b.addEventListener('click',()=>{sort=b.dataset.sort;try{localStorage.setItem('project-board-sort',sort)}catch(e){}arrange()});
 arrange();
-fetch(TIMES_URL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(t=>{times=t;try{localStorage.setItem('project-board-times',JSON.stringify(t))}catch(e){}arrange()}).catch(()=>{});
+load('commits.json').then(t=>{times=t;try{localStorage.setItem('project-board-times',JSON.stringify(t))}catch(e){}arrange()}).catch(()=>{});
+
+// 업데이트 중단 알림: 커밋 시각을 읽는 토큰이 멈췄거나 만료까지 7일 이하로 남으면 카드 위에 알린다.
+// 방문자도 보는 알림이라 토큰 대신 업데이트가 멈춘다는 말로 쓴다.
+load('token.json').then(({state,expires})=>{
+  const days=expires?Math.ceil((Date.parse(expires)-Date.now())/864e5):Infinity;
+  const text=state==='invalid'||days<0?'보드의 자동 업데이트가 중단됐어요. 프로젝트 순서가 최신이 아닐 수 있어요.'
+    :days<=7?`곧 보드의 자동 업데이트가 중단돼요. (${days>0?days+'일 뒤':'오늘'})`:'';
+  const notice=document.getElementById('token-notice');
+  notice.querySelector('p').textContent=text;notice.hidden=!text;
+}).catch(()=>{});
 
 // 비밀 칸: 내용은 AES-GCM으로 암호화되어 있고, 열쇠는 입력한 비밀번호에서 PBKDF2로 만든다.
 // 형식: v1.반복횟수.salt.iv.암호문 (base64url). 비어 있으면 아직 설정하지 않은 상태.
