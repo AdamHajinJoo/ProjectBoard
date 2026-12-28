@@ -6,9 +6,9 @@
 <title>Project Board</title>
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon.png"><link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
-:root{color-scheme:light;--bg:#f4f5f7;--panel:#fff;--ink:#181a20;--muted:#676c75;--line:#e1e4e8;--hover:#f0f2f4;--focus:#2563eb;--on-focus:#fff;--error:#c62828;--mark:#8d8d8d;--mark-ink:#fff;--shadow:0 1px 2px rgb(0 0 0 / .025),0 12px 28px rgb(24 30 40 / .035)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#000;--panel:#242528;--ink:#f4f4f6;--muted:#a4a7b0;--line:#38393d;--hover:#303135;--focus:#8bb3ff;--on-focus:#000;--error:#ff8a80;--mark:#fff;--mark-ink:#000;--shadow:none}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#000;--panel:#242528;--ink:#f4f4f6;--muted:#a4a7b0;--line:#38393d;--hover:#303135;--focus:#8bb3ff;--on-focus:#000;--error:#ff8a80;--mark:#fff;--mark-ink:#000;--shadow:none}
+:root{color-scheme:light;--bg:#f4f5f7;--panel:#fff;--raised:#fff;--track:#e8eaed;--thumb:#fff;--icon-edge:transparent;--on-focus:#fff;--error:#c62828;--ink:#181a20;--muted:#676c75;--line:#e1e4e8;--hover:#f0f2f4;--focus:#2563eb;--mark:#8d8d8d;--mark-ink:#fff;--shadow:0 1px 2px rgb(0 0 0 / .025),0 12px 28px rgb(24 30 40 / .035)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141517;--panel:#202124;--raised:#2a2b2f;--track:#25272a;--thumb:#484a50;--icon-edge:rgb(255 255 255 / .16);--on-focus:#000;--error:#ff8a80;--ink:#f4f4f6;--muted:#a4a7b0;--line:#34363a;--hover:#292b2e;--focus:#8bb3ff;--mark:#fff;--mark-ink:#000;--shadow:none}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141517;--panel:#202124;--raised:#2a2b2f;--track:#25272a;--thumb:#484a50;--icon-edge:rgb(255 255 255 / .16);--on-focus:#000;--error:#ff8a80;--ink:#f4f4f6;--muted:#a4a7b0;--line:#34363a;--hover:#292b2e;--focus:#8bb3ff;--mark:#fff;--mark-ink:#000;--shadow:none}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Pretendard","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 .shell{max-width:1120px;padding:0 36px;margin:0 auto}
 .top{min-height:86px;padding:10px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
@@ -16,23 +16,25 @@
 .brand-mark{width:40px;height:40px;display:block;flex:none;fill:var(--mark-ink)}
 .mark-bg{fill:var(--mark)}
 .nav{display:flex;align-items:center;gap:10px}
-.control{font:inherit;font-size:0.875rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:9px 16px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--panel);border-radius:22px;cursor:pointer;white-space:nowrap;transition:background .15s,transform .15s}
+.control{position:relative;min-height:41px;justify-content:center;font:inherit;font-size:0.875rem;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--panel);border-radius:11px;cursor:pointer;white-space:nowrap}
 .control:hover{background:var(--hover)}
-.control:active:enabled,a.control:active,.sort button:active:enabled{transform:scale(.96)}
+.control:active{background:var(--line)}
+.control::after,.sort button::after,footer a::after{content:"";position:absolute;inset:50% 0 auto;height:44px;transform:translateY(-50%)}
 .control.primary{border-color:var(--focus);background:var(--focus);color:var(--on-focus);font-weight:600}
-.control.primary:hover{background:color-mix(in srgb,var(--focus) 88%,var(--ink))}
+.control.primary:hover{background:color-mix(in srgb,var(--focus) 90%,var(--ink))}
+.control.primary:active{background:color-mix(in srgb,var(--focus) 78%,var(--ink))}
 .control svg{width:17px;height:17px;flex:none}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 .intro{padding:46px 0 26px;display:flex;justify-content:space-between;align-items:end;gap:20px}
-.eyebrow{font-weight:600;color:var(--muted);font-size:0.8125rem;margin-bottom:10px}
+.eyebrow{font-weight:600;color:var(--muted);font-size:0.8125rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px}
 h1{font-size:clamp(2.1875rem,5vw,3.375rem);font-weight:730;letter-spacing:-.055em;margin:0;line-height:1.15}
 .intro p{margin:14px 0 0;color:var(--muted);letter-spacing:-.02em}
 .counter{font-size:0.875rem;color:var(--muted);white-space:nowrap;padding-bottom:2px}
 .overview{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.sort{display:flex;border:1px solid var(--line);border-radius:23px;background:var(--panel)}
-.sort button{font:inherit;font-size:0.8125rem;min-height:44px;padding:4px 16px;border:4px solid transparent;border-radius:22px;background:none;background-clip:padding-box;color:var(--muted);cursor:pointer;white-space:nowrap;transition:transform .15s}
-.sort button:hover:enabled{color:var(--ink)}
-.sort button[aria-pressed=true]{background-color:var(--hover);color:var(--ink);font-weight:600}
+.sort{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:11px;background:var(--track)}
+.sort button{position:relative;font:inherit;font-size:0.8125rem;padding:7px 14px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
+.sort button:active:enabled{opacity:.6}
+.sort button[aria-pressed=true]{background:var(--thumb);font-weight:600;box-shadow:0 1px 3px rgb(0 0 0 / .14)}
 .sort button:disabled{opacity:.5;cursor:default}
 .notice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;margin-bottom:14px;padding:13px 19px;border:1px solid var(--line);border-left:4px solid #e5a000;border-radius:11px;background:var(--panel);font-size:0.875rem;word-break:keep-all}
 .notice[hidden]{display:none}
@@ -42,14 +44,17 @@ h1{font-size:clamp(2.1875rem,5vw,3.375rem);font-weight:730;letter-spacing:-.055e
 .notice a{color:inherit;text-underline-offset:3px}
 .counter b{font-size:1rem;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{display:flex;flex-direction:column;min-height:228px;padding:23px 25px 18px;background:var(--panel);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:background .15s,border-color .15s,transform .15s}
+.card{display:flex;flex-direction:column;min-height:228px;padding:23px 25px 18px;background:var(--panel);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:background .15s,border-color .15s,transform .15s}
 a.card:hover{background:var(--hover);border-color:var(--muted);transform:translateY(-2px)}
-a.card:active{transform:scale(.985)}
+a.card:active{background:var(--hover);transform:scale(.985)}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .icon{height:74px;width:74px;display:grid;place-items:center;flex:none}
 .icon img{height:74px;width:74px;object-fit:contain;display:block}
-.icon.wc img{height:87px;width:87px;max-width:none}
-.private{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:100px;font-size:0.8125rem;font-weight:550;padding:4px 10px;color:var(--muted);align-self:start}
+/* 여백이 있는 아이콘은 그만큼 키우고 당겨서, 보이는 크기와 왼쪽 선을 다른 아이콘과 맞춘다. */
+.icon.wc img{height:92px;width:92px;margin:-9px;max-width:none}
+.icon.sift img{height:91px;width:91px;margin:-8.5px;max-width:none}
+.icon.round img{border-radius:50%;box-shadow:0 0 0 1px var(--icon-edge)}
+.private{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:100px;font-size:0.75rem;font-weight:550;padding:4px 9px;color:var(--muted);align-self:start}
 .private svg{width:13px;height:13px}
 .card h2{font-size:1.4375rem;font-weight:680;line-height:1.25;letter-spacing:-.04em;margin:16px 0 5px}
 .desc{font-size:0.9375rem;color:var(--muted);margin:0;letter-spacing:-.018em}
@@ -59,32 +64,27 @@ a.card:active{transform:scale(.985)}
 .lang i{width:9px;height:9px;border-radius:50%;background:var(--l);display:inline-block}
 .gh{display:flex;gap:7px;align-items:center;font-size:0.8125rem;font-weight:550;color:var(--ink)}
 .gh svg{width:15px;height:15px}
-footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:12px 0 24px;color:var(--muted);font-size:0.8125rem}
-footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:3px}
-@media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}.card{min-height:245px;padding:21px 19px 18px;border-radius:20px}.card h2{font-size:1.3125rem}}
+footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:24px 0 36px;color:var(--muted);font-size:0.8125rem}
+footer a{position:relative;color:inherit;text-underline-offset:3px}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}.card{min-height:245px;padding:21px 19px 18px}.card h2{font-size:1.3125rem}}
 @media(min-width:1280px){.shell{max-width:1280px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:600px){.shell{padding:0 24px}.top{min-height:68px}.nav{gap:8px}.nav .control{padding:8px 13px}.nav a span{display:none}.intro{padding:31px 0 20px;display:block}.overview{margin-top:16px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.counter,.sort button{white-space:normal}.card-top,.meta{flex-wrap:wrap}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:218px;padding:20px}a.card:hover:not(:active){transform:none}}
+@media(max-width:600px){.shell{padding:0 18px}.top{min-height:68px}.nav{gap:6px}.nav .control{min-width:44px;padding:8px 12px}.nav a span{display:none}.intro{padding:31px 0 20px;display:block}.overview{margin-top:16px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.counter,.sort button{white-space:normal}.card-top,.meta{flex-wrap:wrap}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:218px;padding:20px}a.card:hover:not(:active){transform:none}}
 .ready{color:var(--focus);font-weight:600}.meta span:last-child{white-space:nowrap}
 .card-body{padding-top:3px}.card h2,.desc{word-break:keep-all;overflow-wrap:anywhere}
-@media(prefers-reduced-motion:reduce){.card,.control,.sort button{transition:none}a.card:is(:hover,:active),.control:active:enabled,a.control:active,.sort button:active:enabled{transform:none}}
-@media(prefers-contrast:more){:root{--muted:var(--ink);--line:var(--ink)}}
-.vault{width:min(420px,calc(100vw - 36px));padding:25px;border:1px solid var(--line);border-radius:26px;background:var(--panel);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){a.card:is(:hover,:active){transform:none}.card{transition:none}}
+@media(prefers-contrast:more){:root{--muted:var(--ink);--line:var(--ink)}.sort{outline:1px solid var(--ink)}}
+.vault{width:min(420px,calc(100vw - 36px));padding:25px;border:1px solid var(--line);border-radius:19px;background:var(--raised);color:var(--ink)}
 .vault::backdrop{background:rgb(0 0 0 / .5)}
-@media(max-width:600px){.vault{width:calc(100% - 16px);max-width:none;margin:auto 8px calc(8px + var(--keyboard,0px))}}
-@media(prefers-reduced-motion:no-preference){
-.vault{opacity:0;transform:translateY(40px);transition:opacity .22s,transform .22s ease-out,overlay .22s allow-discrete,display .22s allow-discrete}
-.vault[open]{opacity:1;transform:none}
-@starting-style{.vault[open]{opacity:0;transform:translateY(40px)}}
-}
 .vault-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
 .vault h2{font-size:1.3125rem;letter-spacing:-.04em;margin:0}
 .vault form{display:flex;gap:12px}
-.vault input{font:inherit;flex:1;min-width:0;min-height:44px;padding:9px 17px;border:1px solid var(--muted);border-radius:22px;background:var(--bg);color:var(--ink)}
+.vault input{font:inherit;flex:1;min-width:0;padding:9px 13px;border:1px solid var(--muted);border-radius:11px;background:var(--bg);color:var(--ink)}
 .vault input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .vault input[aria-invalid=true]{border-color:var(--error)}
 .vault .control:disabled{cursor:default}
 .vault .control[aria-busy=true]::before{content:"";width:14px;height:14px;border:2px solid;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:no-preference){.vault[open]{animation:appear .18s ease-out}@keyframes appear{from{opacity:0;transform:scale(.97)}}}
 .vault-msg{margin:12px 0 0;font-size:0.875rem;color:var(--muted)}.vault-msg.error{color:var(--error);font-weight:600}.vault-msg.error::before{content:"! ";content:"! " / ""}.vault-msg:empty{display:none}
 .vault-items{list-style:none;margin:0;padding:0}
 .vault-items a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;color:inherit;text-decoration:none}
@@ -100,7 +100,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit;te
 <div class="brand"><svg class="brand-mark" viewBox="0 0 1000 1000" aria-hidden="true"><circle class="mark-bg" cx="500" cy="500" r="500"/><path d="M257 415.5H430V581.8C430 717.7 386.6 805.9 277.7 805.9C207.8 805.9 164.8 773.9 164.8 728.2C164.8 693.1 184.2 677 216.3 677C245.8 677 264 691.7 264 716.3C264 734.7 256.7 745.8 256.7 763.5C256.7 771 258.3 777 260.5 782.5C264 790 274 792.6 286 792.6C311 792.6 318 777 318 742V429H257Z"/><circle cx="374.1" cy="273.6" r="79"/><circle cx="565.4" cy="494.5" r="79"/><circle cx="756.9" cy="494.5" r="79"/></svg>Project Board</div>
 <nav class="nav"><button class="control" id="theme" aria-label="화면 테마 변경" title="화면 테마 변경"><svg><use href="#sun"/></svg><span id="theme-label">자동</span></button><a class="control" href="https://github.com/AdamHajinJoo?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="GitHub 전체 저장소" title="GitHub 전체 저장소"><svg aria-hidden="true"><use href="#github"/></svg><span>전체 저장소</span></a></nav>
 </header>
-<main><div class="intro"><div><div class="eyebrow">Adam's workspace</div><h1>My projects</h1><p>내가 만드는 도구와 기록을 한곳에.</p></div><div class="overview"><div class="counter"><b>5</b>개 프로젝트 · 공개 예정 3개</div><div class="sort" role="group" aria-label="정렬"><button type="button" data-sort="recent" aria-pressed="false" disabled>최근 커밋순</button><button type="button" data-sort="name" aria-pressed="false">가나다순</button></div></div></div>
+<main><div class="intro"><div><div class="eyebrow">ADAM'S WORKSPACE</div><h1>My projects</h1><p>내가 만드는 도구와 기록을 한곳에.</p></div><div class="overview"><div class="counter"><b>5</b>개 프로젝트 · 공개 예정 3개</div><div class="sort" role="group" aria-label="정렬"><button type="button" data-sort="recent" aria-pressed="false" disabled>최근 커밋순</button><button type="button" data-sort="name" aria-pressed="false">가나다순</button></div></div></div>
 <div class="notice" id="token-notice" role="status" hidden><p></p><span class="admin">관리자용 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">토큰 갱신 ↗</a><a href="https://github.com/AdamHajinJoo/ProjectBoard/settings/secrets/actions/BOARD_TOKEN" target="_blank" rel="noopener noreferrer">토큰 저장 ↗</a></span></div>
 <section class="grid" aria-label="사이드 프로젝트">
 <a class="card" href="https://adamhajinjoo.github.io/quran-korean-reader/" data-repo="AdamHajinJoo/quran-korean-reader"><div class="card-top"><span class="icon "><img src="assets/quran.png" alt=""></span><span class="private">비밀번호 필요</span></div>
@@ -109,10 +109,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit;te
 <article class="card" data-repo="AdamHajinJoo/Weekcanvas"><div class="card-top"><span class="icon wc"><img src="assets/weekcanvas.png" alt=""></span><span class="private">공개 예정</span></div>
 <div class="card-body"><h2>Weekcanvas</h2><p class="desc">Mac용 주간 캘린더 · 루틴과 할 일</p></div>
 <div class="meta"><span>macOS</span><span class="">개발 중</span></div></article>
-<article class="card" data-repo="AdamHajinJoo/MissionAlarm"><div class="card-top"><span class="icon "><img src="assets/missionalarm.png" alt=""></span><span class="private">공개 예정</span></div>
+<article class="card" data-repo="AdamHajinJoo/MissionAlarm"><div class="card-top"><span class="icon round"><img src="assets/missionalarm.png" alt=""></span><span class="private">공개 예정</span></div>
 <div class="card-body"><h2>기상</h2><p class="desc">미션을 완료해야 꺼지는 기상 알람</p></div>
 <div class="meta"><span>Android</span><span class="">개발 중</span></div></article>
-<article class="card" data-repo="AdamHajinJoo/Sift"><div class="card-top"><span class="icon "><img src="assets/sift.png" alt=""></span><span class="private">공개 예정</span></div>
+<article class="card" data-repo="AdamHajinJoo/Sift"><div class="card-top"><span class="icon sift"><img src="assets/sift.png" alt=""></span><span class="private">공개 예정</span></div>
 <div class="card-body"><h2>Sift</h2><p class="desc">YouTube 좋아요 기록 정리와 회고</p></div>
 <div class="meta"><span>웹 앱</span><span class="">개발 중</span></div></article>
 <a class="card" id="vault-card" href="#classified" aria-haspopup="dialog"><div class="card-top"><span class="icon "><img src="assets/classified.svg" alt=""></span><span class="private">비밀번호 필요</span></div>
@@ -204,9 +204,6 @@ vForm.addEventListener('submit',async e=>{
   finally{busy(false)}
 });
 vPass.addEventListener('input',()=>say(''));
-// 휴대폰에서는 창이 화면 아래에 붙으므로, 화면 키보드가 올라오면 그 높이만큼 밀어 올린다.
-const view=window.visualViewport;
-if(view){const lift=()=>vault.style.setProperty('--keyboard',(view.scale===1?Math.max(0,innerHeight-view.height-view.offsetTop):0)+'px');view.addEventListener('resize',lift);view.addEventListener('scroll',lift)}
 $('vault-card').addEventListener('click',e=>{e.preventDefault();vault.showModal();vPass.focus()});
 vClose.addEventListener('click',()=>vault.close());
 vault.addEventListener('click',e=>{if(e.target===vault)vault.close()});
