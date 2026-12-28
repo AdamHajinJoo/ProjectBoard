@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
-<style>.bg{fill:#7d8f9b}.fg{fill:#fff}@media(prefers-color-scheme:dark){.bg{fill:#c9d4db}.fg{fill:#1d262c}}</style>
+<style>.bg{fill:#7d8f9b}.fg{fill:#fff}@media(prefers-color-scheme:dark){.bg{fill:#fff}.fg{fill:#000}}</style>
 <circle class="bg" cx="500" cy="500" r="500"/>
 <g class="fg"><path d="M257 415.5H430V581.8C430 717.7 386.6 805.9 277.7 805.9C207.8 805.9 164.8 773.9 164.8 728.2C164.8 693.1 184.2 677 216.3 677C245.8 677 264 691.7 264 716.3C264 734.7 256.7 745.8 256.7 763.5C256.7 771 258.3 777 260.5 782.5C264 790 274 792.6 286 792.6C311 792.6 318 777 318 742V429H257Z"/><circle cx="374.1" cy="273.6" r="79"/><circle cx="565.4" cy="494.5" r="79"/><circle cx="756.9" cy="494.5" r="79"/></g>
 </svg>
