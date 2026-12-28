@@ -13,4 +13,7 @@
 <td width="50%" align="center"><br><img src="assets/missionalarm.png" width="82" alt=""><br><br><strong>기상</strong><br>미션을 완료해야 꺼지는 기상 알람<br><br><sub>Android · 공개 예정</sub><br><br></td>
 <td width="50%" align="center"><br><img src="assets/sift.png" width="82" alt=""><br><br><strong>Sift</strong><br>YouTube 좋아요 기록 정리와 회고<br><br><sub>웹 앱 · 공개 예정</sub><br><br></td>
 </tr>
+<tr>
+<td width="50%" align="center"><br><a href="https://adamhajinjoo.github.io/ProjectBoard/"><img src="assets/classified.svg" width="82" alt=""><br><br><strong>비밀 · CLASSIFIED</strong></a><br>개인 프로젝트<br><br><sub>비공개 · 비밀번호 필요</sub><br><br></td>
+</tr>
 </table>
