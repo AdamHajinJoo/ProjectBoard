@@ -44,11 +44,12 @@ a.card:hover{background:var(--hover);border-color:var(--muted);transform:transla
 .gh svg{width:15px;height:15px}
 footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:24px 0 36px;color:var(--muted);font-size:13px}
 footer a{color:inherit;text-underline-offset:3px}
-@media(min-width:1400px){.shell{max-width:1280px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card{min-height:245px;padding:21px 19px 18px}.card h2{font-size:21px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}.card{min-height:245px;padding:21px 19px 18px}.card h2{font-size:21px}}
+@media(min-width:1280px){.shell{max-width:1280px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.shell{padding:0 18px}.top{height:68px}.nav{gap:6px}.control{padding:8px 12px}.nav a span{display:none}.intro{padding:31px 0 20px;display:block}.counter{margin-top:16px}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:218px;padding:20px}a.card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}a.card:hover{transform:none}}
 .ready{color:var(--focus);font-weight:600}
-.card-body{padding-top:3px}.card h2{word-break:keep-all}
+.card-body{padding-top:3px}.card h2,.desc{word-break:keep-all}
 @media(prefers-reduced-motion:reduce){a.card:hover{transform:none}.card{transition:none}}
 .vault{width:min(420px,calc(100vw - 36px));padding:25px;border:1px solid var(--line);border-radius:19px;background:var(--panel);color:var(--ink)}
 .vault::backdrop{background:rgb(0 0 0 / .5)}
