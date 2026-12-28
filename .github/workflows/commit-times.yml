@@ -1,0 +1,44 @@
+# 보드의 "최근 커밋순"에 쓸 시각을 GitHub에서 읽어 board-data 브랜치의 commits.json에 올린다.
+# 대상 저장소는 index.html 카드의 data-repo에서 가져오므로, 카드를 추가할 때 여기는 고치지 않아도 된다.
+# BOARD_TOKEN: 비공개 저장소의 Metadata(읽기)만 허용한 fine-grained 토큰.
+name: Update commit times
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: commit-times
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read push times
+        env:
+          GH_TOKEN: ${{ secrets.BOARD_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$GH_TOKEN" ]; then echo '::error::BOARD_TOKEN secret is not set'; exit 1; fi
+          curl -fsS "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/index.html" -o index.html
+          grep -o 'data-repo="[^"]*"' index.html | cut -d'"' -f2 > repos.txt
+          while read -r repo; do
+            pushed=$(gh api "repos/$repo" --jq .pushed_at < /dev/null)
+            jq -n --arg repo "$repo" --arg pushed "$pushed" '{($repo): $pushed}'
+          done < repos.txt > lines.json
+          jq -sS add lines.json > commits.json
+          cat commits.json
+      - name: Publish to board-data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/git"
+          if curl -fsS "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/board-data/commits.json" -o old.json && cmp -s old.json commits.json; then
+            echo 'No change'; exit 0
+          fi
+          # 부모 없는 커밋으로 매번 덮어써서 기록이 쌓이지 않게 한다.
+          tree=$(jq -n --rawfile c commits.json '{tree:[{path:"commits.json",mode:"100644",type:"blob",content:$c}]}' | gh api "$api/trees" --input - --jq .sha)
+          commit=$(gh api "$api/commits" -f message='Update commit times' -f tree="$tree" --jq .sha)
+          gh api -X PATCH "$api/refs/heads/board-data" -f sha="$commit" -F force=true --silent ||
+            gh api "$api/refs" -f ref=refs/heads/board-data -f sha="$commit" --silent
