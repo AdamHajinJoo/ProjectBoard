@@ -24,6 +24,12 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 h1{font-size:clamp(35px,5vw,54px);font-weight:730;letter-spacing:-.055em;margin:0;line-height:1.15}
 .intro p{margin:14px 0 0;color:var(--muted);letter-spacing:-.02em}
 .counter{font-size:14px;color:var(--muted);white-space:nowrap;padding-bottom:2px}
+.overview{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.sort{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.sort button{font:inherit;font-size:13px;padding:6px 12px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;white-space:nowrap}
+.sort button:hover:enabled{color:var(--ink)}
+.sort button[aria-pressed=true]{background:var(--hover);color:var(--ink);font-weight:600}
+.sort button:disabled{opacity:.5;cursor:default}
 .counter b{font-size:16px;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .card{display:flex;flex-direction:column;min-height:228px;padding:23px 25px 18px;background:var(--panel);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:background .15s,border-color .15s,transform .15s}
@@ -46,7 +52,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-
 footer a{color:inherit;text-underline-offset:3px}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}.card{min-height:245px;padding:21px 19px 18px}.card h2{font-size:21px}}
 @media(min-width:1280px){.shell{max-width:1280px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:600px){.shell{padding:0 18px}.top{height:68px}.nav{gap:6px}.control{padding:8px 12px}.nav a span{display:none}.intro{padding:31px 0 20px;display:block}.counter{margin-top:16px}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:218px;padding:20px}a.card:hover{transform:none}}
+@media(max-width:600px){.shell{padding:0 18px}.top{height:68px}.nav{gap:6px}.control{padding:8px 12px}.nav a span{display:none}.intro{padding:31px 0 20px;display:block}.overview{margin-top:16px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:218px;padding:20px}a.card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}a.card:hover{transform:none}}
 .ready{color:var(--focus);font-weight:600}
 .card-body{padding-top:3px}.card h2,.desc{word-break:keep-all}
@@ -74,18 +80,18 @@ footer a{color:inherit;text-underline-offset:3px}
 <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="8" height="8" rx="2"/><rect x="14" y="2" width="8" height="8" rx="2"/><rect x="2" y="14" width="8" height="8" rx="2"/><rect x="14" y="14" width="8" height="8" rx="2"/></svg></span>Project Board</div>
 <nav class="nav"><button class="control" id="theme" aria-label="화면 테마 변경" title="화면 테마 변경"><svg><use href="#sun"/></svg><span id="theme-label">자동</span></button><a class="control" href="https://github.com/AdamHajinJoo?tab=repositories" target="_blank" rel="noopener noreferrer"><svg><use href="#github"/></svg><span>전체 저장소</span></a></nav>
 </header>
-<main><div class="intro"><div><div class="eyebrow">ADAM'S WORKSPACE</div><h1>My projects</h1><p>내가 만드는 도구와 기록을 한곳에.</p></div><div class="counter"><b>5</b>개 프로젝트 · 공개 예정 3개</div></div>
+<main><div class="intro"><div><div class="eyebrow">ADAM'S WORKSPACE</div><h1>My projects</h1><p>내가 만드는 도구와 기록을 한곳에.</p></div><div class="overview"><div class="counter"><b>5</b>개 프로젝트 · 공개 예정 3개</div><div class="sort" role="group" aria-label="정렬"><button type="button" data-sort="recent" aria-pressed="false" disabled>최근 커밋순</button><button type="button" data-sort="name" aria-pressed="false">가나다순</button></div></div></div>
 <section class="grid" aria-label="사이드 프로젝트">
-<a class="card" href="https://adamhajinjoo.github.io/quran-korean-reader/"><div class="card-top"><span class="icon "><img src="assets/quran.png" alt=""></span><span class="private">비밀번호 필요</span></div>
+<a class="card" href="https://adamhajinjoo.github.io/quran-korean-reader/" data-repo="AdamHajinJoo/quran-korean-reader"><div class="card-top"><span class="icon "><img src="assets/quran.png" alt=""></span><span class="private">비밀번호 필요</span></div>
 <div class="card-body"><h2>꾸란 의미의 한국어 새번역</h2><p class="desc">한국어 해역과 아랍어 원문을 나란히 읽을 수 있어요.</p></div>
 <div class="meta"><span>웹 리더</span><span class="ready">리더 열기 ↗</span></div></a>
-<article class="card"><div class="card-top"><span class="icon wc"><img src="assets/weekcanvas.png" alt=""></span><span class="private">공개 예정</span></div>
+<article class="card" data-repo="AdamHajinJoo/Weekcanvas"><div class="card-top"><span class="icon wc"><img src="assets/weekcanvas.png" alt=""></span><span class="private">공개 예정</span></div>
 <div class="card-body"><h2>Weekcanvas</h2><p class="desc">Mac용 주간 캘린더 · 루틴과 할 일</p></div>
 <div class="meta"><span>macOS</span><span class="">개발 중</span></div></article>
-<article class="card"><div class="card-top"><span class="icon "><img src="assets/missionalarm.png" alt=""></span><span class="private">공개 예정</span></div>
+<article class="card" data-repo="AdamHajinJoo/MissionAlarm"><div class="card-top"><span class="icon "><img src="assets/missionalarm.png" alt=""></span><span class="private">공개 예정</span></div>
 <div class="card-body"><h2>기상</h2><p class="desc">미션을 완료해야 꺼지는 기상 알람</p></div>
 <div class="meta"><span>Android</span><span class="">개발 중</span></div></article>
-<article class="card"><div class="card-top"><span class="icon "><img src="assets/sift.png" alt=""></span><span class="private">공개 예정</span></div>
+<article class="card" data-repo="AdamHajinJoo/Sift"><div class="card-top"><span class="icon "><img src="assets/sift.png" alt=""></span><span class="private">공개 예정</span></div>
 <div class="card-body"><h2>Sift</h2><p class="desc">YouTube 좋아요 기록 정리와 회고</p></div>
 <div class="meta"><span>웹 앱</span><span class="">개발 중</span></div></article>
 <a class="card" id="vault-card" href="#classified" aria-haspopup="dialog"><div class="card-top"><span class="icon "><img src="assets/classified.svg" alt=""></span><span class="private">비밀번호 필요</span></div>
@@ -100,6 +106,24 @@ const root=document.documentElement, theme=document.getElementById('theme'), lab
 let mode='system';try{const saved=localStorage.getItem('project-board-theme');if(modes.includes(saved))mode=saved}catch(e){}
 function apply(){root.dataset.theme=mode;label.textContent=labels[mode];theme.setAttribute('aria-label','화면 테마: '+labels[mode]+'. 클릭하여 변경');try{localStorage.setItem('project-board-theme',mode)}catch(e){}}
 theme.addEventListener('click',()=>{mode=modes[(modes.indexOf(mode)+1)%modes.length];apply()});apply();
+
+// 정렬: 마지막 커밋(푸시) 시각은 .github/workflows/commit-times.yml이 GitHub에서 읽어 board-data 브랜치에 올린다.
+// data-repo가 없는 카드(비밀 칸)는 정렬하지 않고 항상 맨 뒤에 둔다.
+const TIMES_URL='https://raw.githubusercontent.com/AdamHajinJoo/ProjectBoard/board-data/commits.json';
+const grid=document.querySelector('.grid'), cards=[...grid.querySelectorAll('[data-repo]')], pinned=[...grid.children].filter(c=>!cards.includes(c)), sortButtons=[...document.querySelectorAll('[data-sort]')];
+const title=c=>c.querySelector('h2').textContent, byName=(a,b)=>title(a).localeCompare(title(b),'ko');
+let sort='recent', times=null;
+try{if(localStorage.getItem('project-board-sort')==='name')sort='name';times=JSON.parse(localStorage.getItem('project-board-times'))}catch(e){}
+function arrange(){
+  const ready=!!times&&cards.some(c=>times[c.dataset.repo]), time=c=>Date.parse(times[c.dataset.repo])||0;
+  const order=sort==='name'?[...cards].sort(byName):ready?[...cards].sort((a,b)=>time(b)-time(a)||byName(a,b)):cards;
+  const next=[...order,...pinned];
+  if(next.some((c,i)=>c!==grid.children[i]))grid.append(...next);
+  for(const b of sortButtons){b.setAttribute('aria-pressed',b.dataset.sort===sort&&(sort==='name'||ready));if(b.dataset.sort==='recent'){b.disabled=!ready;b.title=ready?'':'커밋 시각을 아직 불러오지 못했어요'}}
+}
+for(const b of sortButtons)b.addEventListener('click',()=>{sort=b.dataset.sort;try{localStorage.setItem('project-board-sort',sort)}catch(e){}arrange()});
+arrange();
+fetch(TIMES_URL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(t=>{times=t;try{localStorage.setItem('project-board-times',JSON.stringify(t))}catch(e){}arrange()}).catch(()=>{});
 
 // 비밀 칸: 내용은 AES-GCM으로 암호화되어 있고, 열쇠는 입력한 비밀번호에서 PBKDF2로 만든다.
 // 형식: v1.반복횟수.salt.iv.암호문 (base64url). 비어 있으면 아직 설정하지 않은 상태.
