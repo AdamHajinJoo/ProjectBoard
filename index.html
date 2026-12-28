@@ -50,6 +50,22 @@ footer a{color:inherit;text-underline-offset:3px}
 .ready{color:var(--focus);font-weight:600}
 .card-body{padding-top:3px}.card h2{word-break:keep-all}
 @media(prefers-reduced-motion:reduce){a.card:hover{transform:none}.card{transition:none}}
+.vault{margin-top:14px;min-height:0;padding:23px 25px}
+.vault-head{display:flex;align-items:center;gap:18px}
+.vault-icon{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:17px;background:var(--ink);color:var(--bg)}
+.vault-icon svg{width:28px;height:28px}
+.vault-text{flex:1;min-width:0}.vault .vault-text h2{margin:0 0 3px}
+.vault form{display:flex;gap:8px}
+.vault input{font:inherit;width:210px;min-width:0;padding:9px 13px;border:1px solid var(--muted);border-radius:11px;background:var(--bg);color:var(--ink)}
+.vault input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.vault .control:disabled{opacity:.55;cursor:default}
+.vault-msg{margin:12px 0 0;font-size:14px;color:var(--muted)}.vault-msg:empty{display:none}
+.vault-items{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.vault-items a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 2px 0;color:inherit;text-decoration:none}
+.vault-items a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.vault-items small{display:block;font-size:14px;color:var(--muted)}
+.vault [hidden]{display:none}
+@media(max-width:760px){.vault-head{flex-wrap:wrap}.vault form{width:100%}.vault input{flex:1;width:auto}}
 </style>
 </head>
 <body>
@@ -71,13 +87,49 @@ footer a{color:inherit;text-underline-offset:3px}
 <div class="meta"><span>Android</span><span class="">개발 중</span></div></article>
 <article class="card"><div class="card-top"><span class="icon "><img src="assets/sift.png" alt=""></span><span class="private">공개 예정</span></div>
 <div class="card-body"><h2>Sift</h2><p class="desc">YouTube 좋아요 기록 정리와 회고</p></div>
-<div class="meta"><span>웹 앱</span><span class="">개발 중</span></div></article></section></main>
+<div class="meta"><span>웹 앱</span><span class="">개발 중</span></div></article></section>
+<section class="card vault" aria-labelledby="vault-title"><div class="vault-head">
+<span class="vault-icon"><svg aria-hidden="true"><use href="#lock"/></svg></span>
+<div class="vault-text"><h2 id="vault-title">비밀 · CLASSIFIED</h2><p class="desc">개인 프로젝트</p></div>
+<form id="vault-form"><input id="vault-pass" type="password" aria-label="비밀번호" placeholder="비밀번호" autocomplete="current-password" required><button class="control" id="vault-open">열기</button></form>
+<button class="control" id="vault-close" type="button" hidden>다시 잠그기</button></div>
+<p class="vault-msg" id="vault-msg" role="status"></p><ul class="vault-items" id="vault-items" hidden></ul></section></main>
 <footer><span>Adam Hajin Joo</span><a href="https://github.com/AdamHajinJoo">GitHub ↗</a></footer></div>
 <script>
 const root=document.documentElement, theme=document.getElementById('theme'), label=document.getElementById('theme-label'), modes=['system','light','dark'], labels={system:'자동',light:'라이트',dark:'다크'};
 let mode='system';try{const saved=localStorage.getItem('project-board-theme');if(modes.includes(saved))mode=saved}catch(e){}
 function apply(){root.dataset.theme=mode;label.textContent=labels[mode];theme.setAttribute('aria-label','화면 테마: '+labels[mode]+'. 클릭하여 변경');try{localStorage.setItem('project-board-theme',mode)}catch(e){}}
 theme.addEventListener('click',()=>{mode=modes[(modes.indexOf(mode)+1)%modes.length];apply()});apply();
+
+// 비밀 칸: 내용은 AES-GCM으로 암호화되어 있고, 열쇠는 입력한 비밀번호에서 PBKDF2로 만든다.
+// 형식: v1.반복횟수.salt.iv.암호문 (base64url). 비어 있으면 아직 설정하지 않은 상태.
+const SEALED='v1.1000000.AHH3rWbBKVefzUbja_yHZQ.fFeTtRu1ohpssqzi.l9VrkuhLbQdiMgvR-Rd_tjYzN4gMwCdsK0p_Bkjjjqu91qFSDK-6JvhIJq3IJEZjVuhmgQapGWvxTH5d_5w_T02u7euhHu0dVvihz91loW_PCljr-k91Mx7aD61ZElXaDaZQXzWSGg3KppaQMz9TEFQ8x9Op8kTXAFVTwuyyd5cZzYx7znLD0UGRIAD2VEgYTkiFQckKTsydzwv9lU-0UuQPdf-q0wVpmrpPPGk6LNxHHCT4kIfSXSXS4TopxEX11YW5VB7bZcm_yADSExyl-gYA-1YjsN9QKKLbAeVogA1XWOs0q5_xCxyPsidrq6VN7SXZrezkpzlV86sqH13WpZj0eQm3kz8C_JGYbGfip9xzLdCmG9_u8OzBufVtbSKdOuKgj3ysKxjk4VAjMCkGaGofCyD50Kk2EWP6JTHjafdceJ4XbNcYtE1D9RDg5ebG4CZFgbC6FMCfvZe136DEQgAA51MthsdalblPI0E6eZjg2znjahI7bXfHAM-kM285biQETLDLexF-bdJXyf5Ow_way5YkpXJYnyuHgzwA_9m40iDFQA5-HgX6J_drna81RYZs7TbTLDX7LQ0arPWjgamUl-H4NmBZXq4LMv_s8PsFolC0iCW2Qb5YJfEtVUG5n9rcjEpSwYBhQDb6pUTsL5nFIzzfY64vn7FHjj6eskMnokfx4zu0NwZWeLHcZcW5';
+const $=id=>document.getElementById(id), vForm=$('vault-form'), vPass=$('vault-pass'), vOpen=$('vault-open'), vClose=$('vault-close'), vMsg=$('vault-msg'), vItems=$('vault-items');
+const unb64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function unseal(sealed,password){
+  const [version,iterations,salt,iv,data]=sealed.split('.');
+  if(version!=='v1')throw new Error('unknown format');
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:unb64(salt),iterations:+iterations},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(iv)},key,unb64(data))));
+}
+function lock(){vItems.replaceChildren();vItems.hidden=true;vClose.hidden=true;vForm.hidden=false;vMsg.textContent=''}
+vForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!SEALED){vMsg.textContent='아직 준비 중이에요.';return}
+  if(!globalThis.crypto?.subtle){vMsg.textContent='이 브라우저에서는 열 수 없어요. https 주소로 접속해 주세요.';return}
+  vOpen.disabled=true;vMsg.textContent='확인하는 중…';
+  try{
+    const items=await unseal(SEALED,vPass.value);
+    vItems.replaceChildren(...items.filter(x=>x.url.startsWith('https://')).map(x=>{
+      const li=document.createElement('li'),a=document.createElement('a'),text=document.createElement('span'),name=document.createElement('strong'),desc=document.createElement('small'),go=document.createElement('span');
+      a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';name.textContent=x.title;desc.textContent=x.desc||'';go.textContent='열기 ↗';go.className='ready';
+      text.append(name,desc);a.append(text,go);li.append(a);return li}));
+    vItems.hidden=false;vForm.hidden=true;vClose.hidden=false;vPass.value='';vMsg.textContent='';vItems.querySelector('a')?.focus();
+  }catch(err){vMsg.textContent='비밀번호가 맞지 않아요.';vPass.select()}
+  finally{vOpen.disabled=false}
+});
+vClose.addEventListener('click',()=>{lock();vPass.focus()});
 </script>
 </body>
 </html>
