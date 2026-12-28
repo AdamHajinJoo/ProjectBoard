@@ -44,28 +44,27 @@ a.card:hover{background:var(--hover);border-color:var(--muted);transform:transla
 .gh svg{width:15px;height:15px}
 footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:24px 0 36px;color:var(--muted);font-size:13px}
 footer a{color:inherit;text-underline-offset:3px}
-@media(min-width:1400px){.shell{max-width:1280px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.card{min-height:245px;padding:21px 19px 18px}.card h2{font-size:21px}}
+@media(min-width:1400px){.shell{max-width:1280px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card{min-height:245px;padding:21px 19px 18px}.card h2{font-size:21px}}
 @media(max-width:600px){.shell{padding:0 18px}.top{height:68px}.nav{gap:6px}.control{padding:8px 12px}.nav a span{display:none}.intro{padding:31px 0 20px;display:block}.counter{margin-top:16px}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:218px;padding:20px}a.card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}a.card:hover{transform:none}}
 .ready{color:var(--focus);font-weight:600}
 .card-body{padding-top:3px}.card h2{word-break:keep-all}
 @media(prefers-reduced-motion:reduce){a.card:hover{transform:none}.card{transition:none}}
-.vault{margin-top:14px;min-height:0;padding:23px 25px}
-.vault-head{display:flex;align-items:center;gap:18px}
-.vault-icon{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:17px;background:var(--ink);color:var(--bg)}
-.vault-icon svg{width:28px;height:28px}
-.vault-text{flex:1;min-width:0}.vault .vault-text h2{margin:0 0 3px}
+.vault{width:min(420px,calc(100vw - 36px));padding:25px;border:1px solid var(--line);border-radius:19px;background:var(--panel);color:var(--ink)}
+.vault::backdrop{background:rgb(0 0 0 / .5)}
+.vault-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.vault h2{font-size:21px;letter-spacing:-.04em;margin:0}
 .vault form{display:flex;gap:8px}
-.vault input{font:inherit;width:210px;min-width:0;padding:9px 13px;border:1px solid var(--muted);border-radius:11px;background:var(--bg);color:var(--ink)}
+.vault input{font:inherit;flex:1;min-width:0;padding:9px 13px;border:1px solid var(--muted);border-radius:11px;background:var(--bg);color:var(--ink)}
 .vault input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .vault .control:disabled{opacity:.55;cursor:default}
 .vault-msg{margin:12px 0 0;font-size:14px;color:var(--muted)}.vault-msg:empty{display:none}
-.vault-items{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
-.vault-items a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 2px 0;color:inherit;text-decoration:none}
+.vault-items{list-style:none;margin:0;padding:0}
+.vault-items a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;color:inherit;text-decoration:none}
 .vault-items a:hover strong{text-decoration:underline;text-underline-offset:4px}
 .vault-items small{display:block;font-size:14px;color:var(--muted)}
+.vault-items .ready{white-space:nowrap}
 .vault [hidden]{display:none}
-@media(max-width:760px){.vault-head{flex-wrap:wrap}.vault form{width:100%}.vault input{flex:1;width:auto}}
 </style>
 </head>
 <body>
@@ -74,7 +73,7 @@ footer a{color:inherit;text-underline-offset:3px}
 <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="8" height="8" rx="2"/><rect x="14" y="2" width="8" height="8" rx="2"/><rect x="2" y="14" width="8" height="8" rx="2"/><rect x="14" y="14" width="8" height="8" rx="2"/></svg></span>Project Board</div>
 <nav class="nav"><button class="control" id="theme" aria-label="화면 테마 변경" title="화면 테마 변경"><svg><use href="#sun"/></svg><span id="theme-label">자동</span></button><a class="control" href="https://github.com/AdamHajinJoo?tab=repositories" target="_blank" rel="noopener noreferrer"><svg><use href="#github"/></svg><span>전체 저장소</span></a></nav>
 </header>
-<main><div class="intro"><div><div class="eyebrow">ADAM'S WORKSPACE</div><h1>My projects</h1><p>내가 만드는 도구와 기록을 한곳에.</p></div><div class="counter"><b>4</b>개 프로젝트 · 공개 예정 3개</div></div>
+<main><div class="intro"><div><div class="eyebrow">ADAM'S WORKSPACE</div><h1>My projects</h1><p>내가 만드는 도구와 기록을 한곳에.</p></div><div class="counter"><b>5</b>개 프로젝트 · 공개 예정 3개</div></div>
 <section class="grid" aria-label="사이드 프로젝트">
 <a class="card" href="https://adamhajinjoo.github.io/quran-korean-reader/"><div class="card-top"><span class="icon "><img src="assets/quran.png" alt=""></span><span class="private">비밀번호 필요</span></div>
 <div class="card-body"><h2>꾸란 의미의 한국어 새번역</h2><p class="desc">한국어 해역과 아랍어 원문을 나란히 읽을 수 있어요.</p></div>
@@ -87,13 +86,13 @@ footer a{color:inherit;text-underline-offset:3px}
 <div class="meta"><span>Android</span><span class="">개발 중</span></div></article>
 <article class="card"><div class="card-top"><span class="icon "><img src="assets/sift.png" alt=""></span><span class="private">공개 예정</span></div>
 <div class="card-body"><h2>Sift</h2><p class="desc">YouTube 좋아요 기록 정리와 회고</p></div>
-<div class="meta"><span>웹 앱</span><span class="">개발 중</span></div></article></section>
-<section class="card vault" aria-labelledby="vault-title"><div class="vault-head">
-<span class="vault-icon"><svg aria-hidden="true"><use href="#lock"/></svg></span>
-<div class="vault-text"><h2 id="vault-title">비밀 · CLASSIFIED</h2><p class="desc">개인 프로젝트</p></div>
+<div class="meta"><span>웹 앱</span><span class="">개발 중</span></div></article>
+<a class="card" id="vault-card" href="#classified" aria-haspopup="dialog"><div class="card-top"><span class="icon "><img src="assets/classified.svg" alt=""></span><span class="private">비밀번호 필요</span></div>
+<div class="card-body"><h2>비밀 · CLASSIFIED</h2><p class="desc">개인 프로젝트</p></div>
+<div class="meta"><span>비공개</span><span class="ready">잠금 열기 ↗</span></div></a></section></main>
+<dialog class="vault" id="vault" aria-labelledby="vault-title"><div class="vault-head"><h2 id="vault-title">비밀 · CLASSIFIED</h2><button class="control" id="vault-close" type="button">닫기</button></div>
 <form id="vault-form"><input id="vault-pass" type="password" aria-label="비밀번호" placeholder="비밀번호" autocomplete="current-password" required><button class="control" id="vault-open">열기</button></form>
-<button class="control" id="vault-close" type="button" hidden>다시 잠그기</button></div>
-<p class="vault-msg" id="vault-msg" role="status"></p><ul class="vault-items" id="vault-items" hidden></ul></section></main>
+<p class="vault-msg" id="vault-msg" role="status"></p><ul class="vault-items" id="vault-items" hidden></ul></dialog>
 <footer><span>Adam Hajin Joo</span><a href="https://github.com/AdamHajinJoo">GitHub ↗</a></footer></div>
 <script>
 const root=document.documentElement, theme=document.getElementById('theme'), label=document.getElementById('theme-label'), modes=['system','light','dark'], labels={system:'자동',light:'라이트',dark:'다크'};
@@ -104,7 +103,7 @@ theme.addEventListener('click',()=>{mode=modes[(modes.indexOf(mode)+1)%modes.len
 // 비밀 칸: 내용은 AES-GCM으로 암호화되어 있고, 열쇠는 입력한 비밀번호에서 PBKDF2로 만든다.
 // 형식: v1.반복횟수.salt.iv.암호문 (base64url). 비어 있으면 아직 설정하지 않은 상태.
 const SEALED='v1.1000000.AHH3rWbBKVefzUbja_yHZQ.fFeTtRu1ohpssqzi.l9VrkuhLbQdiMgvR-Rd_tjYzN4gMwCdsK0p_Bkjjjqu91qFSDK-6JvhIJq3IJEZjVuhmgQapGWvxTH5d_5w_T02u7euhHu0dVvihz91loW_PCljr-k91Mx7aD61ZElXaDaZQXzWSGg3KppaQMz9TEFQ8x9Op8kTXAFVTwuyyd5cZzYx7znLD0UGRIAD2VEgYTkiFQckKTsydzwv9lU-0UuQPdf-q0wVpmrpPPGk6LNxHHCT4kIfSXSXS4TopxEX11YW5VB7bZcm_yADSExyl-gYA-1YjsN9QKKLbAeVogA1XWOs0q5_xCxyPsidrq6VN7SXZrezkpzlV86sqH13WpZj0eQm3kz8C_JGYbGfip9xzLdCmG9_u8OzBufVtbSKdOuKgj3ysKxjk4VAjMCkGaGofCyD50Kk2EWP6JTHjafdceJ4XbNcYtE1D9RDg5ebG4CZFgbC6FMCfvZe136DEQgAA51MthsdalblPI0E6eZjg2znjahI7bXfHAM-kM285biQETLDLexF-bdJXyf5Ow_way5YkpXJYnyuHgzwA_9m40iDFQA5-HgX6J_drna81RYZs7TbTLDX7LQ0arPWjgamUl-H4NmBZXq4LMv_s8PsFolC0iCW2Qb5YJfEtVUG5n9rcjEpSwYBhQDb6pUTsL5nFIzzfY64vn7FHjj6eskMnokfx4zu0NwZWeLHcZcW5';
-const $=id=>document.getElementById(id), vForm=$('vault-form'), vPass=$('vault-pass'), vOpen=$('vault-open'), vClose=$('vault-close'), vMsg=$('vault-msg'), vItems=$('vault-items');
+const $=id=>document.getElementById(id), vault=$('vault'), vForm=$('vault-form'), vPass=$('vault-pass'), vOpen=$('vault-open'), vClose=$('vault-close'), vMsg=$('vault-msg'), vItems=$('vault-items');
 const unb64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 async function unseal(sealed,password){
   const [version,iterations,salt,iv,data]=sealed.split('.');
@@ -113,7 +112,8 @@ async function unseal(sealed,password){
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:unb64(salt),iterations:+iterations},base,{name:'AES-GCM',length:256},false,['decrypt']);
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(iv)},key,unb64(data))));
 }
-function lock(){vItems.replaceChildren();vItems.hidden=true;vClose.hidden=true;vForm.hidden=false;vMsg.textContent=''}
+// 창을 닫으면 풀린 내용을 지우고 다시 잠근다.
+function lock(){vItems.replaceChildren();vItems.hidden=true;vForm.hidden=false;vPass.value='';vMsg.textContent=''}
 vForm.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!SEALED){vMsg.textContent='아직 준비 중이에요.';return}
@@ -121,15 +121,20 @@ vForm.addEventListener('submit',async e=>{
   vOpen.disabled=true;vMsg.textContent='확인하는 중…';
   try{
     const items=await unseal(SEALED,vPass.value);
-    vItems.replaceChildren(...items.filter(x=>x.url.startsWith('https://')).map(x=>{
+    const rows=items.filter(x=>x.url.startsWith('https://')).map(x=>{
       const li=document.createElement('li'),a=document.createElement('a'),text=document.createElement('span'),name=document.createElement('strong'),desc=document.createElement('small'),go=document.createElement('span');
       a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';name.textContent=x.title;desc.textContent=x.desc||'';go.textContent='열기 ↗';go.className='ready';
-      text.append(name,desc);a.append(text,go);li.append(a);return li}));
-    vItems.hidden=false;vForm.hidden=true;vClose.hidden=false;vPass.value='';vMsg.textContent='';vItems.querySelector('a')?.focus();
+      text.append(name,desc);a.append(text,go);li.append(a);return li});
+    if(!vault.open)return;
+    vItems.replaceChildren(...rows);
+    vItems.hidden=false;vForm.hidden=true;vPass.value='';vMsg.textContent='';vItems.querySelector('a')?.focus();
   }catch(err){vMsg.textContent='비밀번호가 맞지 않아요.';vPass.select()}
   finally{vOpen.disabled=false}
 });
-vClose.addEventListener('click',()=>{lock();vPass.focus()});
+$('vault-card').addEventListener('click',e=>{e.preventDefault();vault.showModal();vPass.focus()});
+vClose.addEventListener('click',()=>vault.close());
+vault.addEventListener('click',e=>{if(e.target===vault)vault.close()});
+vault.addEventListener('close',lock);
 </script>
 </body>
 </html>
