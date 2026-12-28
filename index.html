@@ -103,7 +103,7 @@ theme.addEventListener('click',()=>{mode=modes[(modes.indexOf(mode)+1)%modes.len
 
 // 비밀 칸: 내용은 AES-GCM으로 암호화되어 있고, 열쇠는 입력한 비밀번호에서 PBKDF2로 만든다.
 // 형식: v1.반복횟수.salt.iv.암호문 (base64url). 비어 있으면 아직 설정하지 않은 상태.
-const SEALED='';
+const SEALED='v1.1000000.AHH3rWbBKVefzUbja_yHZQ.fFeTtRu1ohpssqzi.l9VrkuhLbQdiMgvR-Rd_tjYzN4gMwCdsK0p_Bkjjjqu91qFSDK-6JvhIJq3IJEZjVuhmgQapGWvxTH5d_5w_T02u7euhHu0dVvihz91loW_PCljr-k91Mx7aD61ZElXaDaZQXzWSGg3KppaQMz9TEFQ8x9Op8kTXAFVTwuyyd5cZzYx7znLD0UGRIAD2VEgYTkiFQckKTsydzwv9lU-0UuQPdf-q0wVpmrpPPGk6LNxHHCT4kIfSXSXS4TopxEX11YW5VB7bZcm_yADSExyl-gYA-1YjsN9QKKLbAeVogA1XWOs0q5_xCxyPsidrq6VN7SXZrezkpzlV86sqH13WpZj0eQm3kz8C_JGYbGfip9xzLdCmG9_u8OzBufVtbSKdOuKgj3ysKxjk4VAjMCkGaGofCyD50Kk2EWP6JTHjafdceJ4XbNcYtE1D9RDg5ebG4CZFgbC6FMCfvZe136DEQgAA51MthsdalblPI0E6eZjg2znjahI7bXfHAM-kM285biQETLDLexF-bdJXyf5Ow_way5YkpXJYnyuHgzwA_9m40iDFQA5-HgX6J_drna81RYZs7TbTLDX7LQ0arPWjgamUl-H4NmBZXq4LMv_s8PsFolC0iCW2Qb5YJfEtVUG5n9rcjEpSwYBhQDb6pUTsL5nFIzzfY64vn7FHjj6eskMnokfx4zu0NwZWeLHcZcW5';
 const $=id=>document.getElementById(id), vForm=$('vault-form'), vPass=$('vault-pass'), vOpen=$('vault-open'), vClose=$('vault-close'), vMsg=$('vault-msg'), vItems=$('vault-items');
 const unb64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 async function unseal(sealed,password){
