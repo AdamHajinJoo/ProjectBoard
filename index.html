@@ -122,14 +122,14 @@ const grid=document.querySelector('.grid'), cards=[...grid.querySelectorAll('[da
 const title=c=>c.querySelector('h2').textContent, byName=(a,b)=>title(a).localeCompare(title(b),'ko');
 let sort='recent', times=null;
 try{if(localStorage.getItem('project-board-sort')==='name')sort='name';times=JSON.parse(localStorage.getItem('project-board-times'))}catch(e){}
-// 카드 아래 줄에 최근 커밋 날짜를 보는 사람의 시간대로 적는다. 올해가 아니면 연도도 붙인다.
+// 카드 아래 줄에 최근 커밋 날짜를 보는 사람의 시간대로 짧게(12.28) 적는다. 올해가 아니면 연도도 붙인다.
 function showDates(){
   for(const c of cards){
     const at=new Date(times?.[c.dataset.repo]);if(isNaN(at))continue;
     let el=c.querySelector('time');
     if(!el){el=document.createElement('time');c.querySelector('.meta span').append(' · ',el)}
     el.dateTime=at.toISOString();el.title='최근 커밋: '+at.toLocaleString('ko');
-    el.textContent=at.toLocaleDateString('ko',{year:at.getFullYear()===new Date().getFullYear()?undefined:'numeric',month:'long',day:'numeric'})+' 커밋';
+    el.textContent=(at.getFullYear()===new Date().getFullYear()?'':at.getFullYear()+'.')+(at.getMonth()+1)+'.'+at.getDate();
   }
 }
 function arrange(){
