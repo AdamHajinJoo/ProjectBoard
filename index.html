@@ -66,6 +66,8 @@ main[hidden]{display:none}
 .cv dt{font-weight:600}
 .cv dd{grid-column:1;margin:0;font-size:0.9375rem;color:var(--muted)}
 .cv .when{grid-area:1/2}
+.cv a{color:inherit;text-underline-offset:3px}
+.cv a:hover{color:var(--ink);text-decoration-thickness:2px}
 .cv dt,.cv dd{word-break:keep-all;overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .card{display:flex;flex-direction:column;min-height:214px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:19px;text-decoration:none;color:inherit;transition:background .15s}
@@ -159,8 +161,8 @@ a.card:active{background:var(--line)}
 <h2 class="section-title">CV</h2>
 <div class="cv">
 <section><h3>소개</h3><dl><div><dt>Industrial Design, KAIST</dt><dd class="when">2023-</dd></div><div><dt>관심사</dt><dd>UI·그래픽 디자인, 영상, 일정·습관 관리 도구</dd></div><div><dt>도구</dt><dd>Photoshop, Illustrator, InDesign, Premiere Pro, After Effects</dd></div></dl></section>
-<section><h3>경력</h3><dl><div><dt>KAIST 산업디자인학과 Move Lab</dt><dd class="when">2026.06-</dd><dd>인턴<br>자율 제연 드론 Exhalo 디자인</dd></div><div><dt>(주)리프트</dt><dd class="when">2024.05-2025.01</dd><dd>마케팅 및 디자인<br>IR 자료, 홍보 이미지, 명함 제작과 운영 방식 컨설팅</dd></div></dl></section>
-<section><h3>수상 및 전시</h3><dl><div><dt>KAIST 산업디자인학과 상설전시</dt><dd class="when">2026-</dd><dd>Exhalo</dd></div><div><dt>대전디자인진흥원 AI 크리에이티브 챌린지</dt><dd class="when">2025.07</dd><dd>Exhalo로 대상, 4인 공동수상</dd></div><div><dt>KAIST 우수과제전</dt><dd class="when">2024.11</dd><dd>그래픽디자인 포스터 전시</dd></div></dl></section>
+<section><h3>경력</h3><dl><div><dt>KAIST 산업디자인학과 <a href="https://www.movelab.design/" target="_blank" rel="noopener noreferrer">Move Lab</a></dt><dd class="when">2026.06-</dd><dd>인턴<br>자율 제연 드론 <a href="https://www.movelab.design/exhalo" target="_blank" rel="noopener noreferrer">Exhalo</a> 디자인</dd></div><div><dt>(주)리프트</dt><dd class="when">2024.05-2025.01</dd><dd>마케팅 및 디자인<br>IR 자료, 홍보 이미지, 명함 제작과 운영 방식 컨설팅</dd></div></dl></section>
+<section><h3>수상 및 전시</h3><dl><div><dt>KAIST 산업디자인학과 상설전시</dt><dd class="when">2026-</dd><dd><a href="https://www.movelab.design/exhalo" target="_blank" rel="noopener noreferrer">Exhalo</a></dd></div><div><dt>대전디자인진흥원 AI 크리에이티브 챌린지</dt><dd class="when">2025.07</dd><dd><a href="https://www.movelab.design/exhalo" target="_blank" rel="noopener noreferrer">Exhalo</a>로 대상, 4인 공동수상</dd></div><div><dt>KAIST 우수과제전</dt><dd class="when">2024.11</dd><dd>그래픽디자인 포스터 전시</dd></div></dl></section>
 </div></main>
 <dialog class="vault" id="vault" aria-labelledby="vault-title"><div class="vault-head"><h2 id="vault-title">비밀 · CLASSIFIED</h2><button class="control" id="vault-close" type="button">닫기</button></div>
 <form id="vault-form"><input id="vault-pass" type="password" aria-label="비밀번호" aria-describedby="vault-msg" placeholder="비밀번호" autocomplete="current-password" required><button class="control primary" id="vault-open">열기</button></form>
