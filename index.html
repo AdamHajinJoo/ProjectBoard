@@ -106,9 +106,11 @@ a.card:active{background:var(--line)}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}}
 @media(min-width:1280px){.shell{max-width:1280px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:1100px){.social{grid-template-columns:1fr 1fr}}
+/* 헤더가 두 줄로 밀리기 전에 저장소 버튼을 아이콘만 남긴다. */
+@media(max-width:47.5em){.top{column-gap:20px}.tabs{gap:18px}.nav{gap:6px}.nav .control{min-width:44px}.nav a span{display:none}}
 @media(max-width:600px){
-.shell{padding:0 18px 36px}.top{padding-top:12px}.nav{gap:6px}.nav .control{min-width:44px;padding:8px 12px}.nav a span{display:none}
-.tabs{order:1;width:100%;margin-top:6px}
+.shell{padding:0 18px 36px}.top{padding-top:12px}.nav .control{padding:8px 12px}
+.tabs{order:1;gap:24px;width:100%;margin-top:6px}
 .intro{padding:24px 0 16px}.intro h1{font-size:1.75rem}.sort button{white-space:normal}
 .grid{grid-template-columns:1fr;gap:10px}
 .grid .card{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 14px;min-height:0;padding:16px}
@@ -119,6 +121,7 @@ a.card:active{background:var(--line)}
 }
 .ready{color:var(--focus);font-weight:600}.meta span:last-child{white-space:nowrap}
 .card h2,.desc{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:380px){.top{column-gap:8px}.brand{gap:8px}.nav .control{padding:8px 10px}}
 @media(prefers-contrast:more){:root{--muted:var(--ink);--line:var(--ink)}.sort{outline:1px solid var(--ink)}}
 .vault{width:min(420px,calc(100vw - 36px));padding:25px;border:1px solid var(--line);border-radius:19px;background:var(--raised);color:var(--ink)}
 .vault::backdrop{background:rgb(0 0 0 / .5)}
