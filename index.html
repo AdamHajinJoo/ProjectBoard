@@ -6,10 +6,19 @@
 <title>Project Board</title>
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon.png"><link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
-:root{color-scheme:light;--bg:#f4f5f7;--panel:#fff;--raised:#fff;--track:#e8eaed;--thumb:#fff;--icon-edge:transparent;--on-focus:#fff;--error:#c62828;--ink:#181a20;--muted:#676c75;--line:#e1e4e8;--hover:#f0f2f4;--focus:#2563eb;--mark:#8d8d8d;--mark-ink:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141517;--panel:#202124;--raised:#2a2b2f;--track:#25272a;--thumb:#484a50;--icon-edge:rgb(255 255 255 / .16);--on-focus:#000;--error:#ff8a80;--ink:#f4f4f6;--muted:#a4a7b0;--line:#34363a;--hover:#292b2e;--focus:#8bb3ff;--mark:#fff;--mark-ink:#000}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#141517;--panel:#202124;--raised:#2a2b2f;--track:#25272a;--thumb:#484a50;--icon-edge:rgb(255 255 255 / .16);--on-focus:#000;--error:#ff8a80;--ink:#f4f4f6;--muted:#a4a7b0;--line:#34363a;--hover:#292b2e;--focus:#8bb3ff;--mark:#fff;--mark-ink:#000}
+:root{color-scheme:light;--bg:#f4f5f7;--panel:#fff;--raised:#fff;--track:#e8eaed;--thumb:#fff;--icon-edge:transparent;--on-focus:#fff;--error:#c62828;--ink:#181a20;--muted:#676c75;--line:#e1e4e8;--hover:#f0f2f4;--focus:#2563eb;--bar:rgb(0 0 0 / .2);--bar-hover:rgb(0 0 0 / .38);--mark:#8d8d8d;--mark-ink:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141517;--panel:#202124;--raised:#2a2b2f;--track:#25272a;--thumb:#484a50;--icon-edge:rgb(255 255 255 / .16);--on-focus:#000;--error:#ff8a80;--ink:#f4f4f6;--muted:#a4a7b0;--line:#34363a;--hover:#292b2e;--focus:#8bb3ff;--bar:rgb(255 255 255 / .2);--bar-hover:rgb(255 255 255 / .38);--mark:#fff;--mark-ink:#000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141517;--panel:#202124;--raised:#2a2b2f;--track:#25272a;--thumb:#484a50;--icon-edge:rgb(255 255 255 / .16);--on-focus:#000;--error:#ff8a80;--ink:#f4f4f6;--muted:#a4a7b0;--line:#34363a;--hover:#292b2e;--focus:#8bb3ff;--bar:rgb(255 255 255 / .2);--bar-hover:rgb(255 255 255 / .38);--mark:#fff;--mark-ink:#000}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Pretendard","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+/* 스크롤바: 배경 없이 얇고 둥근 막대만 보인다. 표준 속성을 함께 쓰면 Chrome이 아래 모양을 무시하므로 지원하지 않는 브라우저에만 쓴다. */
+@media(hover:hover) and (pointer:fine){
+html{scrollbar-gutter:stable}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{min-height:44px;border:3px solid transparent;border-radius:12px;background:var(--bar) padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:var(--bar-hover)}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--bar) transparent}}
+}
 .shell{max-width:1120px;padding:0 36px 48px;margin:0 auto}
 .top{min-height:72px;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;border-bottom:1px solid var(--line)}
 .brand{display:flex;gap:12px;align-items:center;font-weight:650;letter-spacing:-.01em}
@@ -58,17 +67,18 @@ main[hidden]{display:none}
 .profile span{flex:1;min-width:0;overflow-wrap:anywhere}
 .profile strong{display:block;font-weight:600;line-height:1.35}
 .profile small{font-size:0.8125rem;color:var(--muted)}
-.cv{display:grid;gap:36px;max-width:860px}
-.cv section{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:0 14px}
-.cv h3{font-size:1rem;font-weight:600;margin:0}
-.cv dl{margin:0;display:grid;gap:16px}
-.cv dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px}
-.cv dt{font-weight:600}
-.cv dd{grid-column:1;margin:0;font-size:0.9375rem;color:var(--muted)}
-.cv .when{grid-area:1/2}
 .cv a{color:inherit;text-underline-offset:3px}
 .cv a:hover{color:var(--ink);text-decoration-thickness:2px}
+.cv h3{margin:0;font-size:1rem;font-weight:650}
+.cv dl,.cv dd{margin:0}.cv dt{font-weight:600}
+.cv dd{color:var(--muted);font-size:0.9375rem}
 .cv dt,.cv dd{word-break:keep-all;overflow-wrap:anywhere}
+.cv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;overflow:hidden;border:1px solid var(--line);border-radius:19px;background:var(--line)}
+.cv section{padding:20px 22px 24px;background:var(--panel)}
+.cv h3{color:var(--muted);font-size:0.875rem;font-weight:600}
+.cv dl{display:grid;gap:18px;margin-top:14px}
+.cv .when{font-size:0.8125rem;margin-bottom:3px}
+@media(max-width:900px){.cv{grid-template-columns:1fr}}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .card{display:flex;flex-direction:column;min-height:214px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:19px;text-decoration:none;color:inherit;transition:background .15s}
 a.card:hover{background:var(--hover)}
@@ -98,8 +108,7 @@ a.card:active{background:var(--line)}
 .grid .card-top{display:contents}.grid .icon{grid-area:1/1/3/2;zoom:.757}
 .grid .card-body{grid-area:1/2;padding-bottom:8px}.grid h2{font-size:1.0625rem;margin:0 0 2px}
 .grid .private{grid-area:2/2}.grid .meta{grid-area:3/2;flex-wrap:wrap;gap:0 10px}
-.social,.cv section{grid-template-columns:1fr}.cv h3{margin-bottom:12px;color:var(--muted);font-size:0.875rem}
-.cv dl div{grid-template-columns:1fr}.cv .when{grid-area:auto}
+.social{grid-template-columns:1fr}.cv section{padding:18px 18px 20px}
 }
 .ready{color:var(--focus);font-weight:600}.meta span:last-child{white-space:nowrap}
 .card h2,.desc{word-break:keep-all;overflow-wrap:anywhere}
