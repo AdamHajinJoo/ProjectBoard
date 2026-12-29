@@ -6,10 +6,19 @@
 <title>Project Board</title>
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon.png"><link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
-:root{color-scheme:light;--bg:#f4f5f7;--panel:#fff;--raised:#fff;--track:#e8eaed;--thumb:#fff;--icon-edge:transparent;--on-focus:#fff;--error:#c62828;--ink:#181a20;--muted:#676c75;--line:#e1e4e8;--hover:#f0f2f4;--focus:#2563eb;--mark:#8d8d8d;--mark-ink:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141517;--panel:#202124;--raised:#2a2b2f;--track:#25272a;--thumb:#484a50;--icon-edge:rgb(255 255 255 / .16);--on-focus:#000;--error:#ff8a80;--ink:#f4f4f6;--muted:#a4a7b0;--line:#34363a;--hover:#292b2e;--focus:#8bb3ff;--mark:#fff;--mark-ink:#000}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#141517;--panel:#202124;--raised:#2a2b2f;--track:#25272a;--thumb:#484a50;--icon-edge:rgb(255 255 255 / .16);--on-focus:#000;--error:#ff8a80;--ink:#f4f4f6;--muted:#a4a7b0;--line:#34363a;--hover:#292b2e;--focus:#8bb3ff;--mark:#fff;--mark-ink:#000}
+:root{color-scheme:light;--bg:#f4f5f7;--panel:#fff;--raised:#fff;--track:#e8eaed;--thumb:#fff;--icon-edge:transparent;--on-focus:#fff;--error:#c62828;--ink:#181a20;--muted:#676c75;--line:#e1e4e8;--hover:#f0f2f4;--focus:#2563eb;--bar:rgb(0 0 0 / .2);--bar-hover:rgb(0 0 0 / .38);--mark:#8d8d8d;--mark-ink:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141517;--panel:#202124;--raised:#2a2b2f;--track:#25272a;--thumb:#484a50;--icon-edge:rgb(255 255 255 / .16);--on-focus:#000;--error:#ff8a80;--ink:#f4f4f6;--muted:#a4a7b0;--line:#34363a;--hover:#292b2e;--focus:#8bb3ff;--bar:rgb(255 255 255 / .2);--bar-hover:rgb(255 255 255 / .38);--mark:#fff;--mark-ink:#000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141517;--panel:#202124;--raised:#2a2b2f;--track:#25272a;--thumb:#484a50;--icon-edge:rgb(255 255 255 / .16);--on-focus:#000;--error:#ff8a80;--ink:#f4f4f6;--muted:#a4a7b0;--line:#34363a;--hover:#292b2e;--focus:#8bb3ff;--bar:rgb(255 255 255 / .2);--bar-hover:rgb(255 255 255 / .38);--mark:#fff;--mark-ink:#000}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Pretendard","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+/* 스크롤바: 배경 없이 얇고 둥근 막대만 보인다. 표준 속성을 함께 쓰면 Chrome이 아래 모양을 무시하므로 지원하지 않는 브라우저에만 쓴다. */
+@media(hover:hover) and (pointer:fine){
+html{scrollbar-gutter:stable}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{min-height:44px;border:3px solid transparent;border-radius:12px;background:var(--bar) padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:var(--bar-hover)}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--bar) transparent}}
+}
 .shell{max-width:1120px;padding:0 36px 48px;margin:0 auto}
 .top{min-height:72px;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;border-bottom:1px solid var(--line)}
 .brand{display:flex;gap:12px;align-items:center;font-weight:650;letter-spacing:-.01em}
@@ -28,7 +37,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .intro{padding:36px 0 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 20px}
 h1{font-size:2.125rem;font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.2}
 .intro p{margin:6px 0 0;color:var(--muted)}
-.sort{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:11px;background:var(--track)}
+.sort[hidden]{display:none}.sort:not([hidden]){display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:11px;background:var(--track)}
 .sort button{position:relative;font:inherit;font-size:0.8125rem;padding:7px 14px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
 .sort button:active:enabled{opacity:.6}
 .sort button[aria-pressed=true]{background:var(--thumb);font-weight:600;box-shadow:0 1px 3px rgb(0 0 0 / .14)}
@@ -46,7 +55,7 @@ h1{font-size:2.125rem;font-weight:700;letter-spacing:-.02em;margin:0;line-height
 .tabs a:active{opacity:.6}
 .tabs a[aria-current]{border-color:var(--ink);color:var(--ink);font-weight:600}
 main[hidden]{display:none}
-.section-title{font-size:1.25rem;font-weight:650;letter-spacing:-.015em;margin:36px 0 12px}
+.section-title{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:40px 0 14px}
 .intro+.section-title{margin-top:8px}
 /* 칸 사이 1px 틈으로 바탕색이 보여 구분선이 된다. */
 .social{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;overflow:hidden;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:19px;background:var(--line)}
@@ -58,15 +67,25 @@ main[hidden]{display:none}
 .profile span{flex:1;min-width:0;overflow-wrap:anywhere}
 .profile strong{display:block;font-weight:600;line-height:1.35}
 .profile small{font-size:0.8125rem;color:var(--muted)}
-.cv{display:grid;gap:36px;max-width:860px}
-.cv section{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:0 14px}
-.cv h3{font-size:1rem;font-weight:600;margin:0}
-.cv dl{margin:0;display:grid;gap:16px}
-.cv dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px}
-.cv dt{font-weight:600}
-.cv dd{grid-column:1;margin:0;font-size:0.9375rem;color:var(--muted)}
-.cv .when{grid-area:1/2}
+.cv a{color:inherit;text-underline-offset:3px}
+.cv a:hover{color:var(--ink);text-decoration-thickness:2px}
+.cv h3{margin:0;font-size:1.4375rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.cv dl,.cv dd{margin:0}.cv dl{display:grid;gap:18px}
+.cv dt{font-weight:600}.cv dd{color:var(--muted);font-size:0.9375rem}
 .cv dt,.cv dd{word-break:keep-all;overflow-wrap:anywhere}
+.cv-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:40px 0 24px}.cv-head h2{margin:0}
+.kinds{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr) minmax(0,3fr);gap:0 44px}
+.kinds h3{margin-bottom:22px}
+.kinds .jobs dl{gap:30px}.kinds .jobs dt{font-size:1.1875rem;letter-spacing:-.01em;line-height:1.3}
+.kinds .jobs .when{margin:2px 0 8px}
+.kinds .facts dt{font-weight:400}.kinds .facts dd{font-size:0.875rem}
+.years{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,3fr);gap:0 44px}
+.years section{display:grid;grid-template-columns:8rem minmax(0,1fr);padding-bottom:30px}
+.years section dl{padding-top:4px}.years section dl div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.years section dd:not(.when){flex-basis:100%}
+.years>dl{align-content:start;padding-top:4px}
+.kinds[hidden],.years[hidden]{display:none}
+@media(max-width:900px){.kinds,.years{grid-template-columns:1fr}.kinds{gap:40px}.kinds h3{margin-bottom:16px}}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .card{display:flex;flex-direction:column;min-height:214px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:19px;text-decoration:none;color:inherit;transition:background .15s}
 a.card:hover{background:var(--hover)}
@@ -96,8 +115,7 @@ a.card:active{background:var(--line)}
 .grid .card-top{display:contents}.grid .icon{grid-area:1/1/3/2;zoom:.757}
 .grid .card-body{grid-area:1/2;padding-bottom:8px}.grid h2{font-size:1.0625rem;margin:0 0 2px}
 .grid .private{grid-area:2/2}.grid .meta{grid-area:3/2;flex-wrap:wrap;gap:0 10px}
-.social,.cv section{grid-template-columns:1fr}.cv h3{margin-bottom:12px;color:var(--muted);font-size:0.875rem}
-.cv dl div{grid-template-columns:1fr}.cv .when{grid-area:auto}
+.social{grid-template-columns:1fr}.section-title{font-size:1.5rem}.cv h3{font-size:1.25rem}.years section{grid-template-columns:4.75rem minmax(0,1fr);padding-bottom:24px}.years section dl{padding-top:1px}.kinds .jobs dt{font-size:1.125rem}
 }
 .ready{color:var(--focus);font-weight:600}.meta span:last-child{white-space:nowrap}
 .card h2,.desc{word-break:keep-all;overflow-wrap:anywhere}
@@ -156,12 +174,12 @@ a.card:active{background:var(--line)}
 <li><a class="profile" href="https://www.instagram.com/_.jhj_draw/" target="_blank" rel="noopener noreferrer"><img src="assets/jhj-draw.png" alt=""><span><strong>_.jhj_draw</strong><small>Instagram 그림</small></span></a></li>
 <li><a class="profile" href="https://www.youtube.com/channel/UC8VOeTXCptWWVQ81poPmzkg" target="_blank" rel="noopener noreferrer"><img src="assets/youtube.png" alt=""><span><strong>JOO Hajin</strong><small>YouTube</small></span></a></li>
 </ul>
-<h2 class="section-title">CV</h2>
-<div class="cv">
-<section><h3>소개</h3><dl><div><dt>Industrial Design, KAIST</dt><dd class="when">2023-</dd></div><div><dt>관심사</dt><dd>UI·그래픽 디자인, 영상, 일정·습관 관리 도구</dd></div><div><dt>도구</dt><dd>Photoshop, Illustrator, InDesign, Premiere Pro, After Effects</dd></div></dl></section>
-<section><h3>경력</h3><dl><div><dt>KAIST 산업디자인학과 Move Lab</dt><dd class="when">2026.06-</dd><dd>인턴<br>자율 제연 드론 Exhalo 디자인</dd></div><div><dt>(주)리프트</dt><dd class="when">2024.05-2025.01</dd><dd>마케팅 및 디자인<br>IR 자료, 홍보 이미지, 명함 제작과 운영 방식 컨설팅</dd></div></dl></section>
-<section><h3>수상 및 전시</h3><dl><div><dt>KAIST 산업디자인학과 상설전시</dt><dd class="when">2026-</dd><dd>Exhalo</dd></div><div><dt>대전디자인진흥원 AI 크리에이티브 챌린지</dt><dd class="when">2025.07</dd><dd>Exhalo로 대상, 4인 공동수상</dd></div><div><dt>KAIST 우수과제전</dt><dd class="when">2024.11</dd><dd>그래픽디자인 포스터 전시</dd></div></dl></section>
-</div></main>
+<div class="cv-head"><h2 class="section-title">CV</h2><div class="sort" role="group" aria-label="CV 보기" hidden><button type="button" data-cv="years" aria-pressed="false">연도순</button><button type="button" data-cv="kinds" aria-pressed="true">항목별</button></div></div>
+<div class="cv"><div class="kinds">
+<section class="jobs"><h3>경력</h3><dl><div><dt>KAIST 산업디자인학과 <a href="https://www.movelab.design/" target="_blank" rel="noopener noreferrer">Move Lab</a></dt><dd class="when">2026.06-</dd><dd>인턴<br>자율 제연 드론 <a href="https://www.movelab.design/exhalo" target="_blank" rel="noopener noreferrer">Exhalo</a> 디자인</dd></div><div><dt>(주)리프트</dt><dd class="when">2024.05-2025.01</dd><dd>마케팅 및 디자인<br>IR 자료, 홍보 이미지, 명함 제작과 운영 방식 컨설팅</dd></div></dl></section>
+<section><h3>수상 및 전시</h3><dl><div><dt>KAIST 산업디자인학과 상설전시</dt><dd class="when">2026-</dd><dd><a href="https://www.movelab.design/exhalo" target="_blank" rel="noopener noreferrer">Exhalo</a></dd></div><div><dt>대전디자인진흥원 AI 크리에이티브 챌린지</dt><dd class="when">2025.07</dd><dd><a href="https://www.movelab.design/exhalo" target="_blank" rel="noopener noreferrer">Exhalo</a>로 대상, 4인 공동수상</dd></div><div><dt>KAIST 우수과제전</dt><dd class="when">2024.11</dd><dd>그래픽디자인 포스터 전시</dd></div></dl></section>
+<section class="facts"><h3>소개</h3><dl><div><dt>Industrial Design, KAIST</dt><dd class="when">2023-</dd></div><div><dt>관심사</dt><dd>UI·그래픽 디자인, 영상, 일정·습관 관리 도구</dd></div><div><dt>도구</dt><dd>Photoshop, Illustrator, InDesign, Premiere Pro, After Effects</dd></div></dl></section>
+</div></div></main>
 <dialog class="vault" id="vault" aria-labelledby="vault-title"><div class="vault-head"><h2 id="vault-title">비밀 · CLASSIFIED</h2><button class="control" id="vault-close" type="button">닫기</button></div>
 <form id="vault-form"><input id="vault-pass" type="password" aria-label="비밀번호" aria-describedby="vault-msg" placeholder="비밀번호" autocomplete="current-password" required><button class="control primary" id="vault-open">열기</button></form>
 <p class="vault-msg" id="vault-msg" role="status"></p><ul class="vault-items" id="vault-items" hidden></ul></dialog>
@@ -261,6 +279,17 @@ $('vault-card').addEventListener('click',e=>{e.preventDefault();vault.showModal(
 vClose.addEventListener('click',()=>vault.close());
 vault.addEventListener('click',e=>{if(e.target===vault)vault.close()});
 vault.addEventListener('close',lock);
+// CV 연도순 보기는 항목별 보기의 내용을 읽어 만든다. 내용을 고칠 때는 위의 HTML만 고치면 된다.
+const kinds=document.querySelector('.kinds'), years=document.createElement('div'), facts=document.createElement('dl'), cvButtons=[...document.querySelectorAll('[data-cv]')], started=e=>e.querySelector('.when').textContent, byYear={};
+years.className='years';
+for(const e of kinds.querySelectorAll('dl>div')){const c=e.cloneNode(true);if(c.querySelector('.when'))(byYear[started(c).slice(0,4)]??=[]).push(c);else facts.append(c)}
+const timeline=document.createElement('div');
+for(const y of Object.keys(byYear).sort().reverse()){const s=document.createElement('section'),h=document.createElement('h3'),l=document.createElement('dl');h.textContent=y;l.append(...byYear[y].sort((a,b)=>started(a)<started(b)?1:-1));s.append(h,l);timeline.append(s)}
+years.append(timeline,facts);kinds.before(years);
+let cvView='years';try{if(localStorage.getItem('project-board-cv')==='kinds')cvView='kinds'}catch(e){}
+function showCv(){years.hidden=cvView!=='years';kinds.hidden=cvView!=='kinds';for(const b of cvButtons)b.setAttribute('aria-pressed',b.dataset.cv===cvView)}
+for(const b of cvButtons)b.addEventListener('click',()=>{cvView=b.dataset.cv;try{localStorage.setItem('project-board-cv',cvView)}catch(e){}showCv()});
+cvButtons[0].parentNode.hidden=false;showCv();
 </script>
 </body>
 </html>
