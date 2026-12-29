@@ -2,11 +2,11 @@
 
 내가 만드는 도구와 기록을 한곳에.
 
-[프로젝트 보드 열기 ↗](https://adamhajinjoo.github.io/ProjectBoard/)
+[프로젝트 보드 열기 ↗](https://hajinjoo511.github.io/ProjectBoard/)
 
 <table>
 <tr>
-<td width="50%" align="center"><br><a href="https://adamhajinjoo.github.io/quran-korean-reader/"><img src="assets/quran.png" width="82" alt=""><br><br><strong>꾸란 의미의 한국어 새번역</strong></a><br>한국어 해역과 아랍어 원문을 나란히 읽을 수 있어요.<br><br><sub>웹 리더 · 비밀번호 필요</sub><br><br></td>
+<td width="50%" align="center"><br><a href="https://hajinjoo511.github.io/quran-korean-reader/"><img src="assets/quran.png" width="82" alt=""><br><br><strong>꾸란 의미의 한국어 새번역</strong></a><br>한국어 해역과 아랍어 원문을 나란히 읽을 수 있어요.<br><br><sub>웹 리더 · 비밀번호 필요</sub><br><br></td>
 <td width="50%" align="center"><br><img src="assets/weekcanvas.png" width="82" alt=""><br><br><strong>Weekcanvas</strong><br>Mac용 주간 캘린더 · 루틴과 할 일<br><br><sub>macOS · 공개 예정</sub><br><br></td>
 </tr>
 <tr>
@@ -14,6 +14,6 @@
 <td width="50%" align="center"><br><img src="assets/sift.png" width="82" alt=""><br><br><strong>Sift</strong><br>YouTube 좋아요 기록 정리와 회고<br><br><sub>웹 앱 · 공개 예정</sub><br><br></td>
 </tr>
 <tr>
-<td width="50%" align="center"><br><a href="https://adamhajinjoo.github.io/ProjectBoard/"><img src="assets/classified.svg" width="82" alt=""><br><br><strong>비밀 · CLASSIFIED</strong></a><br>개인 프로젝트<br><br><sub>비공개 · 비밀번호 필요</sub><br><br></td>
+<td width="50%" align="center"><br><a href="https://hajinjoo511.github.io/ProjectBoard/"><img src="assets/classified.svg" width="82" alt=""><br><br><strong>비밀 · CLASSIFIED</strong></a><br>개인 프로젝트<br><br><sub>비공개 · 비밀번호 필요</sub><br><br></td>
 </tr>
 </table>
