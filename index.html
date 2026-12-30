@@ -286,12 +286,15 @@ addEventListener('keydown',e=>{
 // 손가락으로 넘기거나 탭 키, 찾기로 옮겨 간 경우에도 목차를 맞춘다.
 deck.addEventListener('scroll',()=>{if(moving||!deck.clientHeight)return;const i=Math.round(deck.scrollTop/deck.clientHeight);if(i!==part&&parts[i]){setPart(i);setHash(toc[i].hash)}},{passive:true});
 new ResizeObserver(()=>{if(!moving&&!about.hidden)deck.scrollTop=part*deck.clientHeight}).observe(deck);
+// About을 떠날 때 보던 칸과 스크롤 위치를 적어 두고, 돌아오면 그 자리에서 다시 연다.
+let spot={part:0,top:0};
 function show(hash,smooth){
-  const i=hash==='#about'?0:toc.findIndex(a=>a.hash===hash), on=i>=0, was=!about.hidden;
+  const was=!about.hidden, i=hash==='#about'?(was?0:spot.part):toc.findIndex(a=>a.hash===hash), on=i>=0;
+  if(was&&!on)spot={part,top:parts[part].scrollTop};
   about.hidden=!on;document.getElementById('view-projects').hidden=on;document.documentElement.classList.toggle('about-on',on);
   for(const a of document.querySelectorAll('.tabs a'))(a.hash==='#about')===on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   document.title=on?'About · Project Board':'Project Board';
-  if(on){if(!(was&&i===part))parts[i].scrollTop=0;else parts[i].scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});slideTo(i,was&&smooth?700:0)}else scrollTo(0,0);
+  if(on){if(!was){parts[i].scrollTop=i===spot.part?spot.top:0;if(i)setHash(toc[i].hash)}else if(i!==part)parts[i].scrollTop=0;else parts[i].scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});slideTo(i,was&&smooth?700:0)}else scrollTo(0,0);
 }
 for(const a of document.querySelectorAll('.tabs a,.toc a'))a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(location.hash!==a.hash)try{history.pushState(null,'',a.hash)}catch(x){}show(a.hash,true)});
 addEventListener('popstate',()=>show(location.hash,false));show(location.hash);
