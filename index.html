@@ -58,15 +58,41 @@ main[hidden]{display:none}
 .section-title{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:40px 0 14px}
 .intro+.section-title{margin-top:8px}
 /* 칸 사이 1px 틈으로 바탕색이 보여 구분선이 된다. */
-.social{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;overflow:hidden;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:19px;background:var(--line)}
+.social{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;overflow:hidden;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:19px;background:var(--line)}
 .profile{display:flex;align-items:center;gap:13px;height:100%;padding:15px 18px;background:var(--panel);color:inherit;text-decoration:none;transition:background .15s}
 .profile:hover{background:var(--hover)}
 .profile:active{background:var(--line)}
 .profile:focus-visible{outline-offset:-3px;border-radius:19px}
+.profile svg{width:44px;height:44px;flex:none}
 .profile img{width:44px;height:44px;flex:none;border-radius:50%}
 .profile span{flex:1;min-width:0;overflow-wrap:anywhere}
 .profile strong{display:block;font-weight:600;line-height:1.35}
 .profile small{font-size:0.8125rem;color:var(--muted)}
+.way{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px 56px;align-items:start}
+.way p{margin:0 0 .8em;font-size:1.25rem;line-height:1.6;word-break:keep-all;text-wrap:pretty}.way p:last-child{margin:0}
+.marks{margin:0}.marks div{display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;border-radius:19px}
+.marks img{display:block;width:100%}.marks figcaption{margin-top:10px;color:var(--muted);font-size:0.875rem;word-break:keep-all}
+@media(max-width:900px){.way{grid-template-columns:1fr}.way p{font-size:1.0625rem}}
+/* About: 목차는 고정하고, 그 아래 화면 높이만 한 칸(.part)을 위아래로 밀어 넘긴다. 칸 안의 긴 내용은 칸이 직접 스크롤한다. */
+.about-on,.about-on body{height:100%;overflow:hidden}
+.about-on{scrollbar-gutter:auto}
+.about-on .shell{display:flex;flex-direction:column;height:100dvh;padding-bottom:0}
+.about-on .top{flex:none}
+#view-about:not([hidden]){--side:36px;flex:1;min-height:0;display:flex;flex-direction:column}
+.toc{flex:none;display:flex;gap:22px;padding:8px 0}
+.toc a{display:flex;align-items:center;min-height:36px;color:var(--muted);font-size:0.9375rem;text-decoration:none;white-space:nowrap}
+.toc a:hover{color:var(--ink)}.toc a[aria-current]{color:var(--ink);font-weight:600}
+.deck{flex:1;min-height:0;position:relative;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);scroll-snap-type:y mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.part{height:100%;overflow-y:auto;overscroll-behavior:contain;scroll-snap-align:start;scroll-snap-stop:always}
+.part:focus{outline:none}
+.inner{max-width:1120px;margin:0 auto;padding:20px var(--side) 56px}
+@media(min-width:1280px){.inner{max-width:1280px}}
+.part-title,.inner h1{margin:0;font-size:2.125rem;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.part-title{margin-bottom:24px}.inner .cv-head{margin:0 0 28px}
+@media(hover:hover) and (pointer:fine){.about-on body{padding-right:12px}.about-on .deck{width:100vw;margin-left:calc(50% - 50vw + 6px)}.part{scrollbar-gutter:stable}}
+@media(hover:none),(pointer:coarse){.deck{overflow-y:auto}.part{overscroll-behavior:auto}.toc a{min-height:44px}.toc{padding:0}}
+@media(max-width:600px){#view-about:not([hidden]){--side:18px}.part-title,.inner h1{font-size:1.75rem}.inner{padding-top:12px}}
 .cv a{color:inherit;text-underline-offset:3px}
 .cv a:hover{color:var(--ink);text-decoration-thickness:2px}
 .cv h3{margin:0;font-size:1.4375rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
@@ -105,10 +131,10 @@ a.card:active{background:var(--line)}
 .card-body{flex:1;padding-bottom:18px}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}}
 @media(min-width:1280px){.shell{max-width:1280px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:1100px){.social{grid-template-columns:1fr 1fr}}
+@media(max-width:1279px){.social{grid-template-columns:1fr 1fr}.social li:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:600px){
-.shell{padding:0 18px 36px}.top{padding-top:12px}.nav{gap:6px}.nav .control{min-width:44px;padding:8px 12px}.nav a span{display:none}
-.tabs{order:1;width:100%;margin-top:6px}
+.shell{padding:0 18px 36px}.top{padding-top:12px}.nav .control{padding:8px 12px}
+.tabs{order:1;gap:24px;width:100%;margin-top:6px}
 .intro{padding:24px 0 16px}.intro h1{font-size:1.75rem}.sort button{white-space:normal}
 .grid{grid-template-columns:1fr;gap:10px}
 .grid .card{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 14px;min-height:0;padding:16px}
@@ -146,7 +172,7 @@ a.card:active{background:var(--line)}
 <div class="shell"><header class="top">
 <div class="brand"><svg class="brand-mark" viewBox="0 0 1000 1000" aria-hidden="true"><circle class="mark-bg" cx="500" cy="500" r="500"/><path d="M257 415.5H430V581.8C430 717.7 386.6 805.9 277.7 805.9C207.8 805.9 164.8 773.9 164.8 728.2C164.8 693.1 184.2 677 216.3 677C245.8 677 264 691.7 264 716.3C264 734.7 256.7 745.8 256.7 763.5C256.7 771 258.3 777 260.5 782.5C264 790 274 792.6 286 792.6C311 792.6 318 777 318 742V429H257Z"/><circle cx="374.1" cy="273.6" r="79"/><circle cx="565.4" cy="494.5" r="79"/><circle cx="756.9" cy="494.5" r="79"/></svg>Project Board</div>
 <nav class="tabs" aria-label="화면"><a href="#projects" aria-current="page">My projects</a><a href="#about">About</a></nav>
-<nav class="nav"><button class="control" id="theme" aria-label="화면 테마 변경" title="화면 테마 변경"><svg><use href="#sun"/></svg><span id="theme-label">자동</span></button><a class="control" href="https://github.com/HajinJoo511?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="GitHub 전체 저장소" title="GitHub 전체 저장소"><svg aria-hidden="true"><use href="#github"/></svg><span>전체 저장소</span></a></nav>
+<nav class="nav"><button class="control" id="theme" aria-label="화면 테마 변경" title="화면 테마 변경"><svg><use href="#sun"/></svg><span id="theme-label">자동</span></button></nav>
 </header>
 <main id="view-projects"><div class="intro"><h1>My projects</h1><div class="sort" role="group" aria-label="정렬"><button type="button" data-sort="recent" aria-pressed="false" disabled>최근 커밋순</button><button type="button" data-sort="name" aria-pressed="false">가나다순</button></div></div>
 <div class="notice" id="token-notice" role="status" hidden><p></p><span class="admin">관리자용 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">토큰 갱신 ↗</a><a href="https://github.com/HajinJoo511/ProjectBoard/settings/secrets/actions/BOARD_TOKEN" target="_blank" rel="noopener noreferrer">토큰 저장 ↗</a></span></div>
@@ -166,20 +192,26 @@ a.card:active{background:var(--line)}
 <a class="card" id="vault-card" href="#classified" aria-haspopup="dialog"><div class="card-top"><span class="icon"><img src="assets/classified.svg" alt=""></span><span class="private"><svg aria-hidden="true"><use href="#lock"/></svg>비밀번호 필요</span></div>
 <div class="card-body"><h2>비밀 · CLASSIFIED</h2><p class="desc">개인 프로젝트</p></div>
 <div class="meta"><span>비공개</span><span class="ready">잠금 열기</span></div></a></section></main>
-<main id="view-about" hidden><div class="intro"><div><h1>Hajin Joo</h1><p>산업디자인을 공부하면서 앱과 웹을 만듭니다.</p></div></div>
-<h2 class="section-title">소셜</h2>
+<main id="view-about" hidden><nav class="toc" aria-label="목차"><a href="#cv">CV</a><a href="#social">소셜</a><a href="#direction">브랜드 방향</a></nav>
+<div class="deck">
+<section class="part" id="part-cv" aria-label="CV"><div class="inner"><div class="cv-head"><h1>CV</h1><div class="sort" role="group" aria-label="CV 보기" hidden><button type="button" data-cv="years" aria-pressed="false">연도순</button><button type="button" data-cv="kinds" aria-pressed="true">항목별</button></div></div>
+<div class="cv"><div class="kinds">
+<section class="jobs"><h3>경력</h3><dl><div><dt>KAIST 산업디자인학과 <a href="https://www.movelab.design/" target="_blank" rel="noopener noreferrer">Move Lab</a></dt><dd class="when">2026.06-</dd><dd>인턴<br>자율 제연 드론 <a href="https://www.movelab.design/exhalo" target="_blank" rel="noopener noreferrer">Exhalo</a> 디자인</dd></div><div><dt>(주)리프트</dt><dd class="when">2024.05-2025.01</dd><dd>마케팅 및 디자인<br>IR 자료, 홍보 이미지, 명함 제작과 운영 방식 컨설팅</dd></div></dl></section>
+<section><h3>수상 및 전시</h3><dl><div><dt>KAIST 산업디자인학과 상설전시</dt><dd class="when">2026-</dd><dd><a href="https://www.movelab.design/exhalo" target="_blank" rel="noopener noreferrer">Exhalo</a></dd></div><div><dt>대전디자인진흥원 AI 크리에이티브 챌린지</dt><dd class="when">2025.07</dd><dd><a href="https://www.movelab.design/exhalo" target="_blank" rel="noopener noreferrer">Exhalo</a>로 대상, <a href="https://www.kaist.ac.kr/news/html/news/?mode=V&amp;mng_no=49290" target="_blank" rel="noopener noreferrer">4인 공동수상</a></dd></div><div><dt>KAIST 우수과제전</dt><dd class="when">2024.11</dd><dd>그래픽디자인 포스터 전시</dd></div></dl></section>
+<section class="facts"><h3>소개</h3><dl><div><dt>KAIST 산업디자인학과</dt><dd class="when">2024-</dd></div><div><dt>KAIST 새내기과정학부</dt><dd class="when">2023</dd></div><div><dt>관심사</dt><dd>UI·그래픽 디자인, 영상, 일정·습관 관리 도구</dd></div><div><dt>도구</dt><dd>Photoshop, Illustrator, InDesign, Premiere Pro, After Effects</dd></div></dl></section>
+</div></div></div></section>
+<section class="part" id="part-social" aria-label="소셜"><div class="inner"><h2 class="part-title">소셜</h2>
 <ul class="social">
 <li><a class="profile" href="https://www.instagram.com/joos.workspace/" target="_blank" rel="noopener noreferrer"><img src="assets/favicon.svg" alt=""><span><strong>joos.workspace</strong><small>Instagram 포트폴리오</small></span></a></li>
 <li><a class="profile" href="https://www.instagram.com/long.saseol/" target="_blank" rel="noopener noreferrer"><img src="assets/long-saseol.png" alt=""><span><strong>long.saseol</strong><small>Instagram 글</small></span></a></li>
 <li><a class="profile" href="https://www.instagram.com/_.jhj_draw/" target="_blank" rel="noopener noreferrer"><img src="assets/jhj-draw.png" alt=""><span><strong>_.jhj_draw</strong><small>Instagram 그림</small></span></a></li>
 <li><a class="profile" href="https://www.youtube.com/channel/UC8VOeTXCptWWVQ81poPmzkg" target="_blank" rel="noopener noreferrer"><img src="assets/youtube.png" alt=""><span><strong>JOO Hajin</strong><small>YouTube</small></span></a></li>
-</ul>
-<div class="cv-head"><h2 class="section-title">CV</h2><div class="sort" role="group" aria-label="CV 보기" hidden><button type="button" data-cv="years" aria-pressed="false">연도순</button><button type="button" data-cv="kinds" aria-pressed="true">항목별</button></div></div>
-<div class="cv"><div class="kinds">
-<section class="jobs"><h3>경력</h3><dl><div><dt>KAIST 산업디자인학과 <a href="https://www.movelab.design/" target="_blank" rel="noopener noreferrer">Move Lab</a></dt><dd class="when">2026.06-</dd><dd>인턴<br>자율 제연 드론 <a href="https://www.movelab.design/exhalo" target="_blank" rel="noopener noreferrer">Exhalo</a> 디자인</dd></div><div><dt>(주)리프트</dt><dd class="when">2024.05-2025.01</dd><dd>마케팅 및 디자인<br>IR 자료, 홍보 이미지, 명함 제작과 운영 방식 컨설팅</dd></div></dl></section>
-<section><h3>수상 및 전시</h3><dl><div><dt>KAIST 산업디자인학과 상설전시</dt><dd class="when">2026-</dd><dd><a href="https://www.movelab.design/exhalo" target="_blank" rel="noopener noreferrer">Exhalo</a></dd></div><div><dt>대전디자인진흥원 AI 크리에이티브 챌린지</dt><dd class="when">2025.07</dd><dd><a href="https://www.movelab.design/exhalo" target="_blank" rel="noopener noreferrer">Exhalo</a>로 대상, <a href="https://www.kaist.ac.kr/news/html/news/?mode=V&amp;mng_no=49290" target="_blank" rel="noopener noreferrer">4인 공동수상</a></dd></div><div><dt>KAIST 우수과제전</dt><dd class="when">2024.11</dd><dd>그래픽디자인 포스터 전시</dd></div></dl></section>
-<section class="facts"><h3>소개</h3><dl><div><dt>KAIST 산업디자인학과</dt><dd class="when">2024-</dd></div><div><dt>KAIST 새내기과정학부</dt><dd class="when">2023</dd></div><div><dt>관심사</dt><dd>UI·그래픽 디자인, 영상, 일정·습관 관리 도구</dd></div><div><dt>도구</dt><dd>Photoshop, Illustrator, InDesign, Premiere Pro, After Effects</dd></div></dl></section>
-</div></div></main>
+<li><a class="profile" href="https://github.com/HajinJoo511" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg><span><strong>HajinJoo511</strong><small>GitHub</small></span></a></li>
+</ul></div></section>
+<section class="part" id="part-direction" aria-label="브랜드 방향"><div class="inner"><h2 class="part-title">브랜드 방향</h2>
+<div class="way"><div><p>산업디자인은 아름다움 그 자체보다 누군가의 불편함을 오래 들여다보고, 끝까지 질문하는 과정이라고 생각합니다.</p><p>기술이 빠르게 바뀔 때 그 속도를 따라가지 못하는 사람들을 위한 디자이너가 되고 싶습니다.</p></div>
+<figure class="marks"><div><img src="assets/mark-workspace.png" alt=""><img src="assets/mark-saseol.png" alt=""><img src="assets/mark-draw.png" alt=""><img src="assets/mark-youtube.png" alt=""></div><figcaption>계정마다 같은 표시를 쓰고 색과 배경으로 구분합니다. 글 계정은 점 세 개만 씁니다.</figcaption></figure></div></div></section>
+</div></main>
 <dialog class="vault" id="vault" aria-labelledby="vault-title"><div class="vault-head"><h2 id="vault-title">비밀 · CLASSIFIED</h2><button class="control" id="vault-close" type="button">닫기</button></div>
 <form id="vault-form"><input id="vault-pass" type="password" aria-label="비밀번호" aria-describedby="vault-msg" placeholder="비밀번호" autocomplete="current-password" required><button class="control primary" id="vault-open">열기</button></form>
 <p class="vault-msg" id="vault-msg" role="status"></p><ul class="vault-items" id="vault-items" hidden></ul></dialog>
@@ -191,13 +223,67 @@ function apply(){root.dataset.theme=mode;label.textContent=labels[mode];theme.se
 theme.addEventListener('click',()=>{mode=modes[(modes.indexOf(mode)+1)%modes.length];apply()});apply();
 
 // 탭: 주소의 #about으로 화면을 고른다. 그래서 소개 화면만 따로 링크할 수 있고 뒤로 가기도 된다.
-function showView(){
-  const about=location.hash==='#about';
-  document.getElementById('view-projects').hidden=about;document.getElementById('view-about').hidden=!about;
-  for(const a of document.querySelectorAll('.tabs a'))(a.hash==='#about')===about?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
-  document.title=about?'About · Project Board':'Project Board';
+// About: CV, 소셜, 브랜드 방향을 한 칸씩 넘긴다. 칸 끝에서 스크롤을 한 번 더 시작하면 다음 칸이 밀려 올라온다.
+const about=document.getElementById('view-about'), deck=about.querySelector('.deck'), parts=[...deck.children], toc=[...about.querySelectorAll('.toc a')], calm=matchMedia('(prefers-reduced-motion:reduce)');
+let part=0, moving=0;
+const atEdge=dir=>{const p=parts[part];return dir>0?p.scrollTop+p.clientHeight>=p.scrollHeight-2:p.scrollTop<=1};
+function setPart(i){part=i;toc.forEach((a,k)=>k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+function setHash(h){try{history.replaceState(null,'',h)}catch(e){}}
+function slideTo(i,ms=700){
+  cancelAnimationFrame(moving);setPart(i);
+  const from=deck.scrollTop, to=()=>i*deck.clientHeight, start=performance.now();
+  if(calm.matches)ms=0;
+  deck.style.scrollSnapType='none';
+  const step=now=>{
+    const t=ms?Math.min(1,Math.max(0,now-start)/ms):1, k=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    deck.scrollTop=from+(to()-from)*k;
+    if(t<1)moving=requestAnimationFrame(step);else{moving=0;deck.style.scrollSnapType=''}
+  };
+  if(ms)moving=requestAnimationFrame(step);else step(start);
 }
-addEventListener('hashchange',()=>{showView();scrollTo(0,0)});showView();
+function turn(dir){
+  const i=part+dir;if(i<0||i>=parts.length)return;
+  parts[i].scrollTop=dir>0?0:parts[i].scrollHeight;slideTo(i);setHash(toc[i].hash);
+}
+// 휠과 트랙패드. 한 번의 손짓은 관성까지 묶어 하나로 세고, 끝에 닿은 뒤 새로 시작한 손짓만 칸을 넘긴다.
+let last=0, low=0, sum=0, way=0, armed=false, edgeSince=0,spent=0;
+deck.addEventListener('wheel',e=>{
+  if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const now=performance.now(), d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?deck.clientHeight:1), size=Math.abs(d), dir=Math.sign(d);
+  if(!dir)return;
+  const edge=atEdge(dir);
+  if(!edge)edgeSince=0;else if(!edgeSince)edgeSince=now;
+  const fresh=now-last>140||dir!==way||size>low*3+8;
+  if(fresh){sum=0;low=size;armed=!moving&&edge&&(now-last>140||dir!==way||now-edgeSince>150)}else low=Math.min(low,size);
+  last=now;way=dir;
+  if(fresh&&!moving)spent=0;
+  if(moving||edge||now<spent){if(e.cancelable)e.preventDefault()}
+  else if(!parts[part].contains(e.target))parts[part].scrollTop+=d;
+  if(moving||!armed||!edge)return;
+  sum+=size;if(sum>=30){armed=false;spent=now+1300;turn(dir)}
+},{passive:false});
+// 키보드: 칸 안에서는 평소처럼 움직이고, 끝에서 다시 누르면 넘어간다.
+addEventListener('keydown',e=>{
+  if(about.hidden||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open]'))return;
+  if(e.key===' '&&e.target.closest('button,a'))return;
+  const p=parts[part], page=p.clientHeight*.85, by={ArrowDown:60,ArrowUp:-60,PageDown:page,PageUp:-page,' ':e.shiftKey?-page:page}[e.key];
+  if(!by)return;
+  e.preventDefault();
+  if(moving)return;
+  if(!atEdge(Math.sign(by)))p.scrollBy({top:by,behavior:e.repeat||calm.matches?'auto':'smooth'});else if(!e.repeat)turn(Math.sign(by));
+});
+// 손가락으로 넘기거나 탭 키, 찾기로 옮겨 간 경우에도 목차를 맞춘다.
+deck.addEventListener('scroll',()=>{if(moving||!deck.clientHeight)return;const i=Math.round(deck.scrollTop/deck.clientHeight);if(i!==part&&parts[i]){setPart(i);setHash(toc[i].hash)}},{passive:true});
+new ResizeObserver(()=>{if(!moving&&!about.hidden)deck.scrollTop=part*deck.clientHeight}).observe(deck);
+function show(hash,smooth){
+  const i=hash==='#about'?0:toc.findIndex(a=>a.hash===hash), on=i>=0, was=!about.hidden;
+  about.hidden=!on;document.getElementById('view-projects').hidden=on;document.documentElement.classList.toggle('about-on',on);
+  for(const a of document.querySelectorAll('.tabs a'))(a.hash==='#about')===on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  document.title=on?'About · Project Board':'Project Board';
+  if(on){if(!(was&&i===part))parts[i].scrollTop=0;else parts[i].scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});slideTo(i,was&&smooth?700:0)}else scrollTo(0,0);
+}
+for(const a of document.querySelectorAll('.tabs a,.toc a'))a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(location.hash!==a.hash)try{history.pushState(null,'',a.hash)}catch(x){}show(a.hash,true)});
+addEventListener('popstate',()=>show(location.hash,false));show(location.hash);
 
 // 정렬: 마지막 커밋(푸시) 시각은 .github/workflows/commit-times.yml이 GitHub에서 읽어 board-data 브랜치에 올린다.
 // data-repo가 없는 카드(비밀 칸)는 정렬하지 않고 항상 맨 뒤에 둔다.
