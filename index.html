@@ -201,7 +201,7 @@ a.card:active{background:var(--line)}
 <div class="card-body"><h2>작업대</h2><p class="desc">틀에 사진과 글을 넣어 홍보 이미지를 만드는 편집기</p></div>
 <div class="meta"><span>macOS</span><span>개발 중</span></div></article>
 <a class="card" id="vault-card" href="#classified" aria-haspopup="dialog"><div class="card-top"><span class="icon"><img src="assets/classified.svg?v=2" alt=""></span><span class="private"><svg aria-hidden="true"><use href="#lock"/></svg>비밀번호 필요</span></div>
-<div class="card-body"><h2>비밀 · CLASSIFIED</h2><p class="desc">개인 프로젝트</p></div>
+<div class="card-body"><h2>개인 프로젝트</h2></div>
 <div class="meta"><span>비공개</span><span class="ready">잠금 열기</span></div></a></section></main>
 <main id="view-about" hidden><nav class="toc" aria-label="목차"><a href="#cv">CV</a><a href="#social">소셜</a><a href="#direction">브랜드 방향</a></nav>
 <div class="deck">
@@ -223,7 +223,7 @@ a.card:active{background:var(--line)}
 <div class="way"><div><p>산업디자인은 아름다움 그 자체보다 누군가의 불편함을 오래 들여다보고, 끝까지 질문하는 과정이라고 생각합니다.</p><p>기술이 빠르게 바뀔 때 그 속도를 따라가지 못하는 사람들을 위한 디자이너가 되고 싶습니다.</p></div>
 <figure class="marks"><div><img src="assets/mark-workspace.png" alt=""><img src="assets/mark-saseol.png" alt=""><img src="assets/mark-draw.png" alt=""><img src="assets/mark-youtube.png" alt=""></div><figcaption>계정마다 같은 표시를 쓰고 색과 배경으로 구분합니다. 글 계정은 점 세 개만 씁니다.</figcaption></figure></div></div></section>
 </div></main>
-<dialog class="vault" id="vault" aria-labelledby="vault-title"><div class="vault-head"><h2 id="vault-title">비밀 · CLASSIFIED</h2><button class="control" id="vault-close" type="button">닫기</button></div>
+<dialog class="vault" id="vault" aria-labelledby="vault-title"><div class="vault-head"><h2 id="vault-title">개인 프로젝트</h2><button class="control" id="vault-close" type="button">닫기</button></div>
 <form id="vault-form"><input id="vault-pass" type="password" aria-label="비밀번호" aria-describedby="vault-msg" placeholder="비밀번호" autocomplete="current-password" required><button class="control primary" id="vault-open">열기</button></form>
 <p class="vault-msg" id="vault-msg" role="status"></p><ul class="vault-items" id="vault-items" hidden></ul></dialog>
 </div>
@@ -297,7 +297,7 @@ for(const a of document.querySelectorAll('.tabs a,.toc a'))a.addEventListener('c
 addEventListener('popstate',()=>show(location.hash,false));show(location.hash);
 
 // 정렬: 마지막 커밋(푸시) 시각은 .github/workflows/commit-times.yml이 GitHub에서 읽어 board-data 브랜치에 올린다.
-// data-repo가 없는 카드(비밀 칸)는 정렬하지 않고 항상 맨 뒤에 둔다.
+// data-repo가 없는 카드(개인 프로젝트 칸)는 정렬하지 않고 항상 맨 뒤에 둔다.
 const DATA_URL='https://raw.githubusercontent.com/HajinJoo511/ProjectBoard/board-data/';
 const load=file=>fetch(DATA_URL+file).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 const grid=document.querySelector('.grid'), cards=[...grid.querySelectorAll('[data-repo]')], pinned=[...grid.children].filter(c=>!cards.includes(c)), sortButtons=[...document.querySelectorAll('[data-sort]')];
@@ -338,7 +338,7 @@ load('token.json').then(({state,expires})=>{
   notice.querySelector('p').textContent=text;notice.hidden=!text;
 }).catch(()=>{});
 
-// 비밀 칸: 내용은 AES-GCM으로 암호화되어 있고, 열쇠는 입력한 비밀번호에서 PBKDF2로 만든다.
+// 개인 프로젝트 칸: 내용은 AES-GCM으로 암호화되어 있고, 열쇠는 입력한 비밀번호에서 PBKDF2로 만든다.
 // 형식: v1.반복횟수.salt.iv.암호문 (base64url). 비어 있으면 아직 설정하지 않은 상태.
 const SEALED='v1.1000000.AHH3rWbBKVefzUbja_yHZQ.fFeTtRu1ohpssqzi.l9VrkuhLbQdiMgvR-Rd_tjYzN4gMwCdsK0p_Bkjjjqu91qFSDK-6JvhIJq3IJEZjVuhmgQapGWvxTH5d_5w_T02u7euhHu0dVvihz91loW_PCljr-k91Mx7aD61ZElXaDaZQXzWSGg3KppaQMz9TEFQ8x9Op8kTXAFVTwuyyd5cZzYx7znLD0UGRIAD2VEgYTkiFQckKTsydzwv9lU-0UuQPdf-q0wVpmrpPPGk6LNxHHCT4kIfSXSXS4TopxEX11YW5VB7bZcm_yADSExyl-gYA-1YjsN9QKKLbAeVogA1XWOs0q5_xCxyPsidrq6VN7SXZrezkpzlV86sqH13WpZj0eQm3kz8C_JGYbGfip9xzLdCmG9_u8OzBufVtbSKdOuKgj3ysKxjk4VAjMCkGaGofCyD50Kk2EWP6JTHjafdceJ4XbNcYtE1D9RDg5ebG4CZFgbC6FMCfvZe136DEQgAA51MthsdalblPI0E6eZjg2znjahI7bXfHAM-kM285biQETLDLexF-bdJXyf5Ow_way5YkpXJYnyuHgzwA_9m40iDFQA5-HgX6J_drna81RYZs7TbTLDX7LQ0arPWjgamUl-H4NmBZXq4LMv_s8PsFolC0iCW2Qb5YJfEtVUG5n9rcjEpSwYBhQDb6pUTsL5nFIzzfY64vn7FHjj6eskMnokfx4zu0NwZWeLHcZcW5';
 const $=id=>document.getElementById(id), vault=$('vault'), vForm=$('vault-form'), vPass=$('vault-pass'), vOpen=$('vault-open'), vClose=$('vault-close'), vMsg=$('vault-msg'), vItems=$('vault-items');
