@@ -6,7 +6,7 @@
 <title>Project Board</title>
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon.png"><link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
-:root{color-scheme:light;--bg:#f4f5f7;--panel:#fff;--raised:#fff;--track:#e8eaed;--thumb:#fff;--icon-edge:transparent;--on-focus:#fff;--error:#c62828;--ink:#181a20;--muted:#676c75;--line:#e1e4e8;--hover:#f0f2f4;--focus:#2563eb;--bar:rgb(0 0 0 / .2);--bar-hover:rgb(0 0 0 / .38);--mark:#8d8d8d;--mark-ink:#fff}
+:root{--r-l:19px;--r-m:11px;--r-s:8px;color-scheme:light;--bg:#f4f5f7;--panel:#fff;--raised:#fff;--track:#e8eaed;--thumb:#fff;--icon-edge:transparent;--on-focus:#fff;--error:#c62828;--ink:#181a20;--muted:#676c75;--line:#e1e4e8;--hover:#f0f2f4;--focus:#2563eb;--bar:rgb(0 0 0 / .2);--bar-hover:rgb(0 0 0 / .38);--mark:#8d8d8d;--mark-ink:#fff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141517;--panel:#202124;--raised:#2a2b2f;--track:#25272a;--thumb:#484a50;--icon-edge:rgb(255 255 255 / .16);--on-focus:#000;--error:#ff8a80;--ink:#f4f4f6;--muted:#a4a7b0;--line:#34363a;--hover:#292b2e;--focus:#8bb3ff;--bar:rgb(255 255 255 / .2);--bar-hover:rgb(255 255 255 / .38);--mark:#fff;--mark-ink:#000}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#141517;--panel:#202124;--raised:#2a2b2f;--track:#25272a;--thumb:#484a50;--icon-edge:rgb(255 255 255 / .16);--on-focus:#000;--error:#ff8a80;--ink:#f4f4f6;--muted:#a4a7b0;--line:#34363a;--hover:#292b2e;--focus:#8bb3ff;--bar:rgb(255 255 255 / .2);--bar-hover:rgb(255 255 255 / .38);--mark:#fff;--mark-ink:#000}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Pretendard","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -25,7 +25,7 @@ html{scrollbar-gutter:stable}
 .brand-mark{width:40px;height:40px;display:block;flex:none;fill:var(--mark-ink)}
 .mark-bg{fill:var(--mark)}
 .nav{display:flex;align-items:center;gap:10px;margin-left:auto}
-.control{position:relative;min-height:41px;justify-content:center;font:inherit;font-size:0.875rem;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--panel);border-radius:11px;cursor:pointer;white-space:nowrap}
+.control{position:relative;min-height:41px;justify-content:center;font:inherit;font-size:0.875rem;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--panel);border-radius:var(--r-m);cursor:pointer;white-space:nowrap}
 .control:hover{background:var(--hover)}
 .control:active{background:var(--line)}
 .control::after,.sort button::after{content:"";position:absolute;inset:50% 0 auto;height:44px;transform:translateY(-50%)}
@@ -37,12 +37,12 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .intro{padding:36px 0 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 20px}
 h1{font-size:2.125rem;font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.2}
 .intro p{margin:6px 0 0;color:var(--muted)}
-.sort[hidden]{display:none}.sort:not([hidden]){display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:11px;background:var(--track)}
-.sort button{position:relative;font:inherit;font-size:0.8125rem;padding:7px 14px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
+.sort[hidden]{display:none}.sort:not([hidden]){display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:var(--r-m);background:var(--track)}
+.sort button{position:relative;font:inherit;font-size:0.8125rem;padding:7px 14px;border:0;border-radius:var(--r-s);background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
 .sort button:active:enabled{opacity:.6}
 .sort button[aria-pressed=true]{background:var(--thumb);font-weight:600;box-shadow:0 1px 3px rgb(0 0 0 / .14)}
 .sort button:disabled{opacity:.5;cursor:default}
-.notice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;margin-bottom:14px;padding:13px 19px;border:1px solid var(--line);border-radius:11px;background:var(--panel);font-size:0.875rem;word-break:keep-all}
+.notice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;margin-bottom:14px;padding:13px 19px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--panel);font-size:0.875rem;word-break:keep-all}
 .notice[hidden]{display:none}
 .notice p{display:flex;gap:9px;margin:0}
 .notice p::before{content:"!";content:"!" / "";flex:none;width:20px;height:20px;border-radius:50%;background:#e5a000;color:#000;font-size:0.8125rem;font-weight:700;line-height:20px;text-align:center}
@@ -58,11 +58,11 @@ main[hidden]{display:none}
 .section-title{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:40px 0 14px}
 .intro+.section-title{margin-top:8px}
 /* 칸 사이 1px 틈으로 바탕색이 보여 구분선이 된다. */
-.social{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;overflow:hidden;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:19px;background:var(--line)}
+.social{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;overflow:hidden;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r-l);background:var(--line)}
 .profile{display:flex;align-items:center;gap:13px;height:100%;padding:15px 18px;background:var(--panel);color:inherit;text-decoration:none;transition:background .15s}
 .profile:hover{background:var(--hover)}
 .profile:active{background:var(--line)}
-.profile:focus-visible{outline-offset:-3px;border-radius:19px}
+.profile:focus-visible{outline-offset:-3px;border-radius:var(--r-l)}
 .profile img{width:44px;height:44px;flex:none;border-radius:50%}
 .profile .ring{box-shadow:0 0 0 1px var(--line)}
 .profile span{flex:1;min-width:0;overflow-wrap:anywhere}
@@ -70,7 +70,7 @@ main[hidden]{display:none}
 .profile small{font-size:0.8125rem;color:var(--muted)}
 .way{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px 56px;align-items:start}
 .way p{margin:0 0 .8em;font-size:1.25rem;line-height:1.6;word-break:keep-all;text-wrap:pretty}.way p:last-child{margin:0}
-.marks{margin:0}.marks div{display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;border-radius:19px}
+.marks{margin:0}.marks div{display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;border-radius:var(--r-l)}
 .marks img{display:block;width:100%}.marks figcaption{margin-top:10px;color:var(--muted);font-size:0.875rem;word-break:keep-all}
 @media(max-width:900px){.way{grid-template-columns:1fr}.way p{font-size:1.0625rem}}
 /* About: 목차는 고정하고, 그 아래 화면 높이만 한 칸(.part)을 위아래로 밀어 넘긴다. 칸 안의 긴 내용은 칸이 직접 스크롤한다. */
@@ -113,7 +113,7 @@ main[hidden]{display:none}
 .kinds[hidden],.years[hidden]{display:none}
 @media(max-width:900px){.kinds,.years{grid-template-columns:1fr}.kinds{gap:40px}.kinds h3{margin-bottom:16px}}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{display:flex;flex-direction:column;min-height:214px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:19px;text-decoration:none;color:inherit;transition:background .15s}
+.card{display:flex;flex-direction:column;min-height:214px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);text-decoration:none;color:inherit;transition:background .15s}
 a.card:hover{background:var(--hover)}
 a.card:active{background:var(--line)}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
@@ -146,12 +146,12 @@ a.card:active{background:var(--line)}
 .ready{color:var(--focus);font-weight:600}.meta span:last-child{white-space:nowrap}
 .card h2,.desc{word-break:keep-all;overflow-wrap:anywhere}
 @media(prefers-contrast:more){:root{--muted:var(--ink);--line:var(--ink)}.sort{outline:1px solid var(--ink)}}
-.vault{width:min(420px,calc(100vw - 36px));padding:25px;border:1px solid var(--line);border-radius:19px;background:var(--raised);color:var(--ink)}
+.vault{width:min(420px,calc(100vw - 36px));padding:25px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--raised);color:var(--ink)}
 .vault::backdrop{background:rgb(0 0 0 / .5)}
 .vault-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
 .vault h2{font-size:1.25rem;letter-spacing:-.015em;margin:0}
 .vault form{display:flex;gap:12px}
-.vault input{font:inherit;flex:1;min-width:0;padding:9px 13px;border:1px solid var(--muted);border-radius:11px;background:var(--bg);color:var(--ink)}
+.vault input{font:inherit;flex:1;min-width:0;padding:9px 13px;border:1px solid var(--muted);border-radius:var(--r-m);background:var(--bg);color:var(--ink)}
 .vault input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .vault input[aria-invalid=true]{border-color:var(--error)}
 .vault .control:disabled{cursor:default}
@@ -165,6 +165,14 @@ a.card:active{background:var(--line)}
 .vault-items small{display:block;font-size:0.875rem;color:var(--muted)}
 .vault-items .ready{white-space:nowrap}
 .vault [hidden]{display:none}
+/* 모서리: 애플의 연속 곡선(UIBezierPath의 둥근 사각형)에 맞춘다. 같은 크기로 보이려면 반경이 1.244배여야 하고, 19px 모서리에서 애플 곡선과의 차이는 0.06px 이하다. 지원하지 않는 브라우저는 일반 둥근 모서리로 보인다. */
+@supports(corner-shape:superellipse(1.39)){
+:root{--r-l:23.64px;--r-m:13.68px;--r-s:9.95px}
+.control,.sort,.sort button,.notice,.social,.profile:focus-visible,.marks div,.card,.vault,.vault input,.icon.app{corner-shape:superellipse(1.39)}
+/* 앱 아이콘은 그림 파일을 두고 겉모서리만 애플 아이콘 비율(한 변의 22.37%)로 깎는다. */
+.icon.app{overflow:hidden;border-radius:27.83%}
+.icon.fit img{height:76px;width:76px;margin:-1px;max-width:none}
+}
 </style>
 </head>
 <body>
@@ -177,10 +185,10 @@ a.card:active{background:var(--line)}
 <main id="view-projects"><div class="intro"><h1>My projects</h1><div class="sort" role="group" aria-label="정렬"><button type="button" data-sort="recent" aria-pressed="false" disabled>최근 커밋순</button><button type="button" data-sort="name" aria-pressed="false">가나다순</button></div></div>
 <div class="notice" id="token-notice" role="status" hidden><p></p><span class="admin">관리자용 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">토큰 갱신 ↗</a><a href="https://github.com/HajinJoo511/ProjectBoard/settings/secrets/actions/BOARD_TOKEN" target="_blank" rel="noopener noreferrer">토큰 저장 ↗</a></span></div>
 <section class="grid" aria-label="사이드 프로젝트">
-<a class="card" href="https://hajinjoo511.github.io/quran-korean-reader/" data-repo="HajinJoo511/quran-korean-reader"><div class="card-top"><span class="icon"><img src="assets/quran.png" alt=""></span><span class="private"><svg aria-hidden="true"><use href="#lock"/></svg>비밀번호 필요</span></div>
+<a class="card" href="https://hajinjoo511.github.io/quran-korean-reader/" data-repo="HajinJoo511/quran-korean-reader"><div class="card-top"><span class="icon app fit"><img src="assets/quran.png" alt=""></span><span class="private"><svg aria-hidden="true"><use href="#lock"/></svg>비밀번호 필요</span></div>
 <div class="card-body"><h2>꾸란 의미의 한국어 새번역</h2><p class="desc">한국어 해역과 아랍어 원문을 나란히 읽을 수 있어요.</p></div>
 <div class="meta"><span>웹 리더</span><span class="ready">리더 열기</span></div></a>
-<article class="card" data-repo="HajinJoo511/Weekcanvas"><div class="card-top"><span class="icon wc"><img src="assets/weekcanvas.png" alt=""></span></div>
+<article class="card" data-repo="HajinJoo511/Weekcanvas"><div class="card-top"><span class="icon wc app"><img src="assets/weekcanvas.png" alt=""></span></div>
 <div class="card-body"><h2>Weekcanvas</h2><p class="desc">루틴과 할 일을 함께 보는 Mac용 주간 캘린더</p></div>
 <div class="meta"><span>macOS</span><span>개발 중</span></div></article>
 <article class="card" data-repo="HajinJoo511/MissionAlarm"><div class="card-top"><span class="icon round"><img src="assets/missionalarm.png" alt=""></span></div>
@@ -189,10 +197,10 @@ a.card:active{background:var(--line)}
 <article class="card" data-repo="HajinJoo511/Sift"><div class="card-top"><span class="icon sift"><img src="assets/sift.png" alt=""></span></div>
 <div class="card-body"><h2>Sift</h2><p class="desc">YouTube 좋아요 기록 정리와 회고</p></div>
 <div class="meta"><span>웹 앱</span><span>개발 중</span></div></article>
-<article class="card" data-repo="HajinJoo511/cover-maker"><div class="card-top"><span class="icon wc"><img src="assets/cover-maker.png" alt=""></span></div>
+<article class="card" data-repo="HajinJoo511/cover-maker"><div class="card-top"><span class="icon wc app"><img src="assets/cover-maker.png" alt=""></span></div>
 <div class="card-body"><h2>작업대</h2><p class="desc">틀에 사진과 글을 넣어 홍보 이미지를 만드는 편집기</p></div>
 <div class="meta"><span>macOS</span><span>개발 중</span></div></article>
-<a class="card" id="vault-card" href="#classified" aria-haspopup="dialog"><div class="card-top"><span class="icon"><img src="assets/classified.svg" alt=""></span><span class="private"><svg aria-hidden="true"><use href="#lock"/></svg>비밀번호 필요</span></div>
+<a class="card" id="vault-card" href="#classified" aria-haspopup="dialog"><div class="card-top"><span class="icon"><img src="assets/classified.svg?v=2" alt=""></span><span class="private"><svg aria-hidden="true"><use href="#lock"/></svg>비밀번호 필요</span></div>
 <div class="card-body"><h2>비밀 · CLASSIFIED</h2><p class="desc">개인 프로젝트</p></div>
 <div class="meta"><span>비공개</span><span class="ready">잠금 열기</span></div></a></section></main>
 <main id="view-about" hidden><nav class="toc" aria-label="목차"><a href="#cv">CV</a><a href="#social">소셜</a><a href="#direction">브랜드 방향</a></nav>
