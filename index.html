@@ -64,11 +64,16 @@ main[hidden]{display:none}
    그림은 바탕색(--c)과 이어지는 정사각형이라 카드 아래쪽에 붙이면 면 전체가 한 그림처럼 보인다. */
 .social{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,(100% - 70px)/6),1fr));gap:14px;list-style:none;margin:0;padding:0}
 .profile{position:relative;display:block;overflow:hidden;aspect-ratio:54/85.6;padding:15px 14px;border-radius:var(--r-l);background:var(--c);color:var(--t);text-decoration:none;transition:filter .15s}
-.profile::after{content:"";position:absolute;inset:0;border:1px solid rgb(128 128 128 / .22);border-radius:inherit;corner-shape:inherit}
+/* 유리 느낌: ::after는 왼쪽 위와 오른쪽 아래가 밝은 가장자리 빛, ::before는 그 빛이 안쪽으로 살짝 번진 것. 면에는 광택을 넣지 않는다. 흰 카드(.pale)는 흰 빛이 안 보여 회색으로 그린다. */
+.profile{--glow:255 255 255;--a:1;box-shadow:0 0 0 .5px rgb(0 0 0 / .14)}
+.profile.pale{--glow:20 26 36;--a:.34}
+.profile::before,.profile::after{content:"";position:absolute;z-index:1;border-radius:inherit;corner-shape:inherit;pointer-events:none}
+.profile::before{inset:0;box-shadow:inset 0 0 7px rgb(var(--glow) / calc(var(--a) * .32))}
+.profile::after{inset:1px;border:1.5px solid transparent;border-radius:calc(var(--r-l) - 1px);background:conic-gradient(from -32deg,rgb(var(--glow) / calc(var(--a) * .95)),rgb(var(--glow) / calc(var(--a) * .3)) 16%,rgb(var(--glow) / calc(var(--a) * .16)) 34%,rgb(var(--glow) / calc(var(--a) * .8)) 50%,rgb(var(--glow) / calc(var(--a) * .3)) 66%,rgb(var(--glow) / calc(var(--a) * .16)) 84%,rgb(var(--glow) / calc(var(--a) * .95))) border-box;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0) border-box}
 .profile:hover{filter:brightness(.94)}
 .profile:active{filter:brightness(.87)}
 .profile img{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:1}
-.profile span{position:relative;display:block;min-width:0;overflow-wrap:anywhere}
+.profile span{position:relative;z-index:2;display:block;min-width:0;overflow-wrap:anywhere}
 .profile strong{display:block;font-size:0.9375rem;font-weight:600;line-height:1.35}
 .profile small{display:block;font-size:0.75rem}
 .way{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px 56px;align-items:start}
@@ -144,7 +149,7 @@ a.card:active{background:var(--line)}
 .grid .card-body{grid-area:1/2;padding-bottom:8px}.grid h2{font-size:1.0625rem;margin:0 0 2px}
 .grid .private{grid-area:2/2}.grid .meta{grid-area:3/2;flex-wrap:wrap;gap:0 10px}
 .social{grid-template-columns:1fr;gap:10px}
-.profile{display:flex;align-items:center;gap:13px;aspect-ratio:auto;padding:12px 16px;background:var(--panel);color:inherit}.profile::after{border-color:var(--line)}
+.profile{display:flex;align-items:center;gap:13px;aspect-ratio:auto;padding:12px 16px;background:var(--panel);color:inherit}.profile,.profile.pale{box-shadow:none}.profile::before{content:none}.profile::after{inset:0;border:1px solid var(--line);border-radius:inherit;background:none;mask:none}
 .profile img{position:static;width:44px;flex:none;border-radius:50%}.profile .ring{box-shadow:0 0 0 1px var(--line)}
 .profile strong{font-size:1rem}.profile small{font-size:0.8125rem;color:var(--muted)}
 .section-title{font-size:1.5rem}.cv h3{font-size:1.25rem}.years section{grid-template-columns:4.75rem minmax(0,1fr);padding-bottom:24px}.years section dl{padding-top:1px}.kinds .jobs dt{font-size:1.125rem}
@@ -225,7 +230,7 @@ a.card:active{background:var(--line)}
 <li><a class="profile" style="--c:#36424b;--t:#fff" href="https://www.instagram.com/long.saseol/" target="_blank" rel="noopener noreferrer"><img src="assets/mark-saseol.png" alt=""><span><strong>long.saseol</strong><small>Instagram 글</small></span></a></li>
 <li><a class="profile" style="--c:#6ca09e;--t:#101418" href="https://www.instagram.com/_.jhj_draw/" target="_blank" rel="noopener noreferrer"><img src="assets/mark-draw.png" alt=""><span><strong>_.jhj_draw</strong><small>Instagram 그림</small></span></a></li>
 <li><a class="profile" style="--c:#ea333d;--t:#fff" href="https://www.youtube.com/channel/UC8VOeTXCptWWVQ81poPmzkg" target="_blank" rel="noopener noreferrer"><img src="assets/mark-youtube.png" alt=""><span><strong>JOO Hajin</strong><small>YouTube</small></span></a></li>
-<li><a class="profile" style="--c:#fff;--t:#101418" href="https://github.com/HajinJoo511" target="_blank" rel="noopener noreferrer"><img class="ring" src="assets/github.png?v=4" alt=""><span><strong>HajinJoo511</strong><small>GitHub</small></span></a></li>
+<li><a class="profile pale" style="--c:#fff;--t:#101418" href="https://github.com/HajinJoo511" target="_blank" rel="noopener noreferrer"><img class="ring" src="assets/github.png?v=4" alt=""><span><strong>HajinJoo511</strong><small>GitHub</small></span></a></li>
 </ul></div></section>
 <section class="part" id="part-direction" aria-label="브랜드 방향"><div class="inner"><h2 class="part-title">브랜드 방향</h2>
 <div class="way"><div><p>산업디자인은 아름다움 그 자체보다 누군가의 불편함을 오래 들여다보고, 끝까지 질문하는 과정이라고 생각합니다.</p><p>기술이 빠르게 바뀔 때 그 속도를 따라가지 못하는 사람들을 위한 디자이너가 되고 싶습니다.</p></div>
