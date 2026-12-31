@@ -154,7 +154,7 @@ a.card:active{background:var(--line)}
 .profile strong{font-size:1rem}.profile small{font-size:0.8125rem;color:var(--muted)}
 .section-title{font-size:1.5rem}.cv h3{font-size:1.25rem}.years section{grid-template-columns:4.75rem minmax(0,1fr);padding-bottom:24px}.years section dl{padding-top:1px}.kinds .jobs dt{font-size:1.125rem}
 }
-.ready{color:var(--focus);font-weight:600}.meta span:last-child{white-space:nowrap}
+.dates{white-space:nowrap}.ready{color:var(--focus);font-weight:600}.meta span:last-child{white-space:nowrap}
 .card h2,.desc{word-break:keep-all;overflow-wrap:anywhere}
 @media(prefers-contrast:more){.card,.profile{box-shadow:0 0 0 1px var(--line)}:root{--muted:var(--ink);--line:var(--ink)}.sort{outline:1px solid var(--ink)}}
 .vault{width:min(420px,calc(100vw - 36px));padding:25px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--raised);color:var(--ink)}
@@ -198,19 +198,19 @@ a.card:active{background:var(--line)}
 <main id="view-projects"><div class="intro"><h1>My projects</h1><div class="sort" role="group" aria-label="정렬"><button type="button" data-sort="recent" aria-pressed="false" disabled>최근 커밋순</button><button type="button" data-sort="name" aria-pressed="false">가나다순</button></div></div>
 <div class="notice" id="token-notice" role="status" hidden><p></p><span class="admin">관리자용 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">토큰 갱신 ↗</a><a href="https://github.com/HajinJoo511/ProjectBoard/settings/secrets/actions/BOARD_TOKEN" target="_blank" rel="noopener noreferrer">토큰 저장 ↗</a></span></div>
 <section class="grid" aria-label="사이드 프로젝트">
-<a class="card" href="https://hajinjoo511.github.io/quran-korean-reader/" data-repo="HajinJoo511/quran-korean-reader"><div class="card-top"><span class="icon app fit"><img src="assets/quran.png" alt=""></span><span class="private"><svg aria-hidden="true"><use href="#lock"/></svg>비밀번호 필요</span></div>
+<a class="card" href="https://hajinjoo511.github.io/quran-korean-reader/" data-repo="HajinJoo511/quran-korean-reader" data-start="2026-12-25"><div class="card-top"><span class="icon app fit"><img src="assets/quran.png" alt=""></span><span class="private"><svg aria-hidden="true"><use href="#lock"/></svg>비밀번호 필요</span></div>
 <div class="card-body"><h2>꾸란 의미의 한국어 새번역</h2><p class="desc">한국어 해역과 아랍어 원문을 나란히 읽을 수 있어요.</p></div>
 <div class="meta"><span>웹 리더</span><span class="ready">리더 열기</span></div></a>
-<article class="card" data-repo="HajinJoo511/Weekcanvas"><div class="card-top"><span class="icon wc app"><img src="assets/weekcanvas.png" alt=""></span></div>
+<article class="card" data-repo="HajinJoo511/Weekcanvas" data-start="2026-11-17"><div class="card-top"><span class="icon wc app"><img src="assets/weekcanvas.png" alt=""></span></div>
 <div class="card-body"><h2>Weekcanvas</h2><p class="desc">루틴과 할 일을 함께 보는 Mac용 주간 캘린더</p></div>
 <div class="meta"><span>macOS</span><span>개발 중</span></div></article>
-<article class="card" data-repo="HajinJoo511/MissionAlarm"><div class="card-top"><span class="icon round"><img src="assets/missionalarm.png" alt=""></span></div>
+<article class="card" data-repo="HajinJoo511/MissionAlarm" data-start="2026-12-03"><div class="card-top"><span class="icon round"><img src="assets/missionalarm.png" alt=""></span></div>
 <div class="card-body"><h2>기상</h2><p class="desc">미션을 완료해야 꺼지는 기상 알람</p></div>
 <div class="meta"><span>Android</span><span>개발 중</span></div></article>
-<article class="card" data-repo="HajinJoo511/Sift"><div class="card-top"><span class="icon sift"><img src="assets/sift.png" alt=""></span></div>
+<article class="card" data-repo="HajinJoo511/Sift" data-start="2026-12-25"><div class="card-top"><span class="icon sift"><img src="assets/sift.png" alt=""></span></div>
 <div class="card-body"><h2>Sift</h2><p class="desc">YouTube 좋아요 기록 정리와 회고</p></div>
 <div class="meta"><span>웹 앱</span><span>개발 중</span></div></article>
-<article class="card" data-repo="HajinJoo511/worktable"><div class="card-top"><span class="icon wc app"><img src="assets/worktable.png" alt=""></span></div>
+<article class="card" data-repo="HajinJoo511/worktable" data-start="2026-12-30"><div class="card-top"><span class="icon wc app"><img src="assets/worktable.png" alt=""></span></div>
 <div class="card-body"><h2>작업대</h2><p class="desc">템플릿에 사진과 글을 넣어 홍보 이미지를 만드는 편집기</p></div>
 <div class="meta"><span>macOS</span><span>개발 중</span></div></article>
 <a class="card" id="vault-card" href="#classified" aria-haspopup="dialog"><div class="card-top"><span class="icon"><img src="assets/classified.svg?v=3" alt=""></span><span class="private"><svg aria-hidden="true"><use href="#lock"/></svg>비밀번호 필요</span></div>
@@ -318,18 +318,20 @@ const DATA_URL='https://raw.githubusercontent.com/HajinJoo511/ProjectBoard/board
 const load=file=>fetch(DATA_URL+file).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 const grid=document.querySelector('.grid'), cards=[...grid.querySelectorAll('[data-repo]')], pinned=[...grid.children].filter(c=>!cards.includes(c)), sortButtons=[...document.querySelectorAll('[data-sort]')];
 const title=c=>c.querySelector('h2').textContent, byName=(a,b)=>title(a).localeCompare(title(b),'ko');
-let sort='recent', times=null;
-try{if(localStorage.getItem('project-board-sort')==='name')sort='name';times=JSON.parse(localStorage.getItem('project-board-times'))}catch(e){}
-// 카드 아래 줄에 최근 커밋 날짜를 보는 사람의 시간대로 두 자리씩(01.01) 적는다. 올해가 아니면 연도도 붙인다(26.12.29).
+let sort='recent', times=null, counts=null;
+try{if(localStorage.getItem('project-board-sort')==='name')sort='name';times=JSON.parse(localStorage.getItem('project-board-times'));counts=JSON.parse(localStorage.getItem('project-board-counts'))}catch(e){}
+// 카드 아래 줄에 "시작일-최근 커밋일 v커밋수"를 적는다(12.03-12.31 v19). 시작일은 카드의 data-start로, Claude와 대화하며 만들기 시작한 날이다.
+// 날짜는 보는 사람의 시간대로 두 자리씩 쓰고, 시작일은 올해가 아니면, 최근 커밋일은 시작한 해와 다르면 연도도 붙인다(26.12.03-27.01.02).
+const shortDate=(d,year=new Date().getFullYear())=>[...(d.getFullYear()===year?[]:[d.getFullYear()%100]),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('.');
 function showDates(){
   for(const c of cards){
-    const at=new Date(times?.[c.dataset.repo]);if(isNaN(at))continue;
-    let el=c.querySelector('time');
-    if(!el){el=document.createElement('time');c.querySelector('.meta span').append(' · ',el)}
-    el.dateTime=at.toISOString();el.title='최근 커밋: '+at.toLocaleString('ko');
-    const parts=[at.getMonth()+1,at.getDate()];
-    if(at.getFullYear()!==new Date().getFullYear())parts.unshift(at.getFullYear()%100);
-    el.textContent=parts.map(n=>String(n).padStart(2,'0')).join('.');
+    const start=new Date(c.dataset.start+'T00:00'), at=new Date(times?.[c.dataset.repo]), count=counts?.[c.dataset.repo], tip=[];
+    let el=c.querySelector('.dates'), text='';
+    if(!isNaN(start)){text=shortDate(start)+'-';tip.push('시작: '+start.toLocaleDateString('ko'))}
+    if(!isNaN(at)){text+=shortDate(at,text?start.getFullYear():undefined);tip.push('최근 커밋: '+at.toLocaleString('ko'));if(count){text+=' v'+count;tip.push('커밋 '+count+'개')}}
+    if(!text)continue;
+    if(!el){el=document.createElement('span');el.className='dates';c.querySelector('.meta span').append(' · ',el)}
+    el.textContent=text;el.title=tip.join('\n');
   }
 }
 function arrange(){
@@ -343,6 +345,7 @@ function arrange(){
 for(const b of sortButtons)b.addEventListener('click',()=>{sort=b.dataset.sort;try{localStorage.setItem('project-board-sort',sort)}catch(e){}arrange()});
 arrange();
 load('commits.json').then(t=>{times=t;try{localStorage.setItem('project-board-times',JSON.stringify(t))}catch(e){}arrange()}).catch(()=>{});
+load('counts.json').then(n=>{counts=n;try{localStorage.setItem('project-board-counts',JSON.stringify(n))}catch(e){}showDates()}).catch(()=>{});
 
 // 업데이트 중단 알림: 커밋 시각을 읽는 토큰이 멈췄거나 만료까지 7일 이하로 남으면 카드 위에 알린다.
 // 방문자도 보는 알림이라 토큰 대신 업데이트가 멈춘다는 말로 쓴다.
