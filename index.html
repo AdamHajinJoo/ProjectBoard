@@ -318,17 +318,17 @@ const DATA_URL='https://raw.githubusercontent.com/HajinJoo511/ProjectBoard/board
 const load=file=>fetch(DATA_URL+file).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 const grid=document.querySelector('.grid'), cards=[...grid.querySelectorAll('[data-repo]')], pinned=[...grid.children].filter(c=>!cards.includes(c)), sortButtons=[...document.querySelectorAll('[data-sort]')];
 const title=c=>c.querySelector('h2').textContent, byName=(a,b)=>title(a).localeCompare(title(b),'ko');
-let sort='recent', times=null, counts=null;
-try{if(localStorage.getItem('project-board-sort')==='name')sort='name';times=JSON.parse(localStorage.getItem('project-board-times'));counts=JSON.parse(localStorage.getItem('project-board-counts'))}catch(e){}
-// 카드 아래 줄에 "시작일-최근 커밋일 v커밋수"를 적는다(12.03-12.31 v19). 시작일은 카드의 data-start로, Claude와 대화하며 만들기 시작한 날이다.
+let sort='recent', times=null, versions=null;
+try{if(localStorage.getItem('project-board-sort')==='name')sort='name';times=JSON.parse(localStorage.getItem('project-board-times'));versions=JSON.parse(localStorage.getItem('project-board-versions'))}catch(e){}
+// 카드 아래 줄에 "시작일-최근 커밋일 v버전"을 적는다(12.03-12.31 v1.3.2). 버전은 각 저장소의 최신 버전 태그다. 시작일은 카드의 data-start로, Claude와 대화하며 만들기 시작한 날이다.
 // 날짜는 보는 사람의 시간대로 두 자리씩 쓰고, 시작일은 올해가 아니면, 최근 커밋일은 시작한 해와 다르면 연도도 붙인다(26.12.03-27.01.02).
 const shortDate=(d,year=new Date().getFullYear())=>[...(d.getFullYear()===year?[]:[d.getFullYear()%100]),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('.');
 function showDates(){
   for(const c of cards){
-    const start=new Date(c.dataset.start+'T00:00'), at=new Date(times?.[c.dataset.repo]), count=counts?.[c.dataset.repo], tip=[];
+    const start=new Date(c.dataset.start+'T00:00'), at=new Date(times?.[c.dataset.repo]), version=versions?.[c.dataset.repo], tip=[];
     let el=c.querySelector('.dates'), text='';
     if(!isNaN(start)){text=shortDate(start)+'-';tip.push('시작: '+start.toLocaleDateString('ko'))}
-    if(!isNaN(at)){text+=shortDate(at,text?start.getFullYear():undefined);tip.push('최근 커밋: '+at.toLocaleString('ko'));if(count){text+=' v'+count;tip.push('커밋 '+count+'개')}}
+    if(!isNaN(at)){text+=shortDate(at,text?start.getFullYear():undefined);tip.push('최근 커밋: '+at.toLocaleString('ko'));if(version){text+=' v'+version;tip.push('버전: '+version)}}
     if(!text)continue;
     if(!el){el=document.createElement('span');el.className='dates';c.querySelector('.meta span').append(' · ',el)}
     el.textContent=text;el.title=tip.join('\n');
@@ -345,7 +345,7 @@ function arrange(){
 for(const b of sortButtons)b.addEventListener('click',()=>{sort=b.dataset.sort;try{localStorage.setItem('project-board-sort',sort)}catch(e){}arrange()});
 arrange();
 load('commits.json').then(t=>{times=t;try{localStorage.setItem('project-board-times',JSON.stringify(t))}catch(e){}arrange()}).catch(()=>{});
-load('counts.json').then(n=>{counts=n;try{localStorage.setItem('project-board-counts',JSON.stringify(n))}catch(e){}showDates()}).catch(()=>{});
+load('versions.json').then(v=>{versions=v;try{localStorage.setItem('project-board-versions',JSON.stringify(v))}catch(e){}showDates()}).catch(()=>{});
 
 // 업데이트 중단 알림: 커밋 시각을 읽는 토큰이 멈췄거나 만료까지 7일 이하로 남으면 카드 위에 알린다.
 // 방문자도 보는 알림이라 토큰 대신 업데이트가 멈춘다는 말로 쓴다.

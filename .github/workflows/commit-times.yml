@@ -1,5 +1,5 @@
-# 보드의 "최근 커밋순"에 쓸 시각은 commits.json, 카드에 적을 커밋 수는 counts.json으로 board-data 브랜치에 올린다.
-# 커밋 수는 Metadata 권한만으로 읽히는 contributors의 합이다. GitHub가 몇 시간 늦게 셀 수 있다.
+# 보드의 "최근 커밋순"에 쓸 시각은 commits.json, 카드에 적을 버전은 versions.json으로 board-data 브랜치에 올린다.
+# 버전은 각 저장소의 태그 v1.2.3 가운데 가장 높은 것이다. 태그가 없으면 카드에 버전을 적지 않는다.
 # 대상 저장소는 index.html 카드의 data-repo에서 가져오므로, 카드를 추가할 때 여기는 고치지 않아도 된다.
 # BOARD_TOKEN: 비공개 저장소의 Metadata(읽기)만 허용한 fine-grained 토큰. 상태와 만료일은 token.json에 올려 보드가 알린다.
 name: Update commit times
@@ -22,16 +22,16 @@ jobs:
           set -euo pipefail
           curl -fsS "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/index.html" -o index.html
           grep -o 'data-repo="[^"]*"' index.html | cut -d'"' -f2 > repos.txt
-          state=ok; : > lines.json; : > count-lines.json; : > headers.txt
+          state=ok; : > lines.json; : > version-lines.json; : > headers.txt
           if [ -z "$GH_TOKEN" ]; then state=invalid; fi
           while [ "$state" = ok ] && read -r repo; do
             code=$(curl -sSL --retry 3 -D headers.txt -o repo.json -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$repo")
             case "$code" in
               200) jq --arg repo "$repo" '{($repo): .pushed_at}' repo.json >> lines.json
-                   # 못 읽으면 전에 읽은 수를 그대로 둔다.
-                   if curl -fsSL --retry 3 -o contributors.json -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$repo/contributors?anon=1&per_page=100"; then
-                     jq --arg repo "$repo" '(map(.contributions) | add) as $n | if $n then {($repo): $n} else {} end' contributors.json >> count-lines.json
-                   else echo "::warning::Cannot read the commit count of $repo"; fi ;;
+                   # 못 읽으면 전에 읽은 버전을 그대로 둔다.
+                   if curl -fsSL --retry 3 -o tags.json -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$repo/tags?per_page=100"; then
+                     jq --arg repo "$repo" '[.[].name | select(test("^v[0-9]+[.][0-9]+[.][0-9]+$")) | ltrimstr("v")] | max_by(split(".") | map(tonumber)) as $v | if $v then {($repo): $v} else {} end' tags.json >> version-lines.json
+                   else echo "::warning::Cannot read the version tags of $repo"; fi ;;
               # 새로 추가한 카드의 저장소가 아직 토큰에 없으면 그 카드만 건너뛴다. 전에 읽히던 저장소의 404는 아래에서 알린다.
               404) if curl -fsS "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/board-data/commits.json" | jq -e --arg repo "$repo" 'has($repo) | not' > /dev/null; then
                      echo "::warning::BOARD_TOKEN has no access to new repo $repo yet"
@@ -45,7 +45,7 @@ jobs:
           expires=$(sed -n 's/^github-authentication-token-expiration: *\([0-9-]\{10\}\).*/\1/Ip' headers.txt | tail -1)
           jq -n --arg state "$state" --arg expires "$expires" '{state: $state, expires: (if $expires == "" then null else $expires end)}' > token.json
           if [ "$state" = ok ]; then jq -sS add lines.json > commits.json; fi
-          jq -sS 'add // {}' count-lines.json > new-counts.json
+          jq -sS 'add // {}' version-lines.json > new-versions.json
           cat token.json
       - name: Publish to board-data
         env:
@@ -54,13 +54,13 @@ jobs:
           set -euo pipefail
           api="repos/$GITHUB_REPOSITORY"
           old() { gh api "$api/contents/$1?ref=board-data" -H 'Accept: application/vnd.github.raw+json' > "old-$1" 2>/dev/null || echo '{}' > "old-$1"; }
-          old commits.json; old counts.json; old token.json
-          jq -sS add old-counts.json new-counts.json > counts.json
+          old commits.json; old versions.json; old token.json
+          jq -sS add old-versions.json new-versions.json > versions.json
           # 토큰이 안 되면 마지막으로 읽은 시각을 그대로 둔다.
           [ -f commits.json ] || cp old-commits.json commits.json
-          if cmp -s old-commits.json commits.json && cmp -s old-counts.json counts.json && cmp -s old-token.json token.json; then echo 'No change'; exit 0; fi
+          if cmp -s old-commits.json commits.json && cmp -s old-versions.json versions.json && cmp -s old-token.json token.json; then echo 'No change'; exit 0; fi
           # 부모 없는 커밋으로 매번 덮어써서 기록이 쌓이지 않게 한다.
-          tree=$(jq -n --rawfile c commits.json --rawfile n counts.json --rawfile t token.json '{tree:[{path:"commits.json",mode:"100644",type:"blob",content:$c},{path:"counts.json",mode:"100644",type:"blob",content:$n},{path:"token.json",mode:"100644",type:"blob",content:$t}]}' | gh api "$api/git/trees" --input - --jq .sha)
+          tree=$(jq -n --rawfile c commits.json --rawfile n versions.json --rawfile t token.json '{tree:[{path:"commits.json",mode:"100644",type:"blob",content:$c},{path:"versions.json",mode:"100644",type:"blob",content:$n},{path:"token.json",mode:"100644",type:"blob",content:$t}]}' | gh api "$api/git/trees" --input - --jq .sha)
           commit=$(gh api "$api/git/commits" -f message='Update commit times' -f tree="$tree" --jq .sha)
           gh api -X PATCH "$api/git/refs/heads/board-data" -f sha="$commit" -F force=true --silent ||
             gh api "$api/git/refs" -f ref=refs/heads/board-data -f sha="$commit" --silent
