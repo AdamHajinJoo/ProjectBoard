@@ -64,8 +64,9 @@ main[hidden]{display:none}
    그림은 바탕색(--c)과 이어지는 정사각형이라 카드 아래쪽에 붙이면 면 전체가 한 그림처럼 보인다. */
 .social{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,(100% - 70px)/6),1fr));gap:14px;list-style:none;margin:0;padding:0}
 .profile{position:relative;display:block;overflow:hidden;aspect-ratio:54/85.6;padding:15px 14px;border-radius:var(--r-l);background:var(--c);color:var(--t);text-decoration:none;transition:filter .15s}
-/* 유리 느낌: ::after는 카드 끝에서 .5px 들인 가장 얇은 선(2배 화면에서 1픽셀)으로 왼쪽 위와 오른쪽 아래가 밝고, ::before는 거의 안 보일 만큼 옅은 광택. 더 들이거나 번짐을 더하면 엣지가 굵어 보이고, 끝에 딱 붙이면 라이트 화면에서 선이 바탕에 묻힌다. 흰 카드(.pale)는 흰 빛이 안 보여 회색으로 그린다. */
+/* 유리 느낌: ::after는 카드 끝에서 .5px 들인 가장 얇은 선(2배 화면에서 1픽셀)으로 왼쪽 위와 오른쪽 아래가 밝고, ::before는 거의 안 보일 만큼 옅은 광택. 더 들이거나 번짐을 더하면 엣지가 굵어 보이고, 끝에 딱 붙이면 라이트 화면에서 선이 바탕에 묻힌다. 어두운 카드(.deep)는 흰 선이 유난히 튀어서 약하게, 흰 카드(.pale)는 흰 빛이 안 보여 회색으로 그린다. */
 .profile{--glow:255 255 255;--a:1;--gloss:linear-gradient(145deg,rgb(255 255 255 / .051),transparent 42%,transparent 78%,rgb(255 255 255 / .021));box-shadow:0 0 0 .5px rgb(0 0 0 / .14)}
+.profile.deep{--a:.42}
 .profile.pale{--glow:20 26 36;--a:.34;--gloss:linear-gradient(145deg,transparent 45%,rgb(20 26 36 / .015))}
 .profile::before,.profile::after{content:"";position:absolute;z-index:1;border-radius:inherit;corner-shape:inherit;pointer-events:none}
 .profile::before{inset:0;background:var(--gloss)}
@@ -227,7 +228,7 @@ a.card:active{background:var(--line)}
 <section class="part" id="part-social" aria-label="소셜"><div class="inner"><h2 class="part-title">소셜</h2>
 <ul class="social">
 <li><a class="profile" style="--c:#7d8f9b;--t:#101418" href="https://www.instagram.com/joos.workspace/" target="_blank" rel="noopener noreferrer"><img src="assets/mark-workspace.png" alt=""><span><strong>joos.workspace</strong><small>Instagram 포트폴리오</small></span></a></li>
-<li><a class="profile" style="--c:#36424b;--t:#fff" href="https://www.instagram.com/long.saseol/" target="_blank" rel="noopener noreferrer"><img src="assets/mark-saseol.png" alt=""><span><strong>long.saseol</strong><small>Instagram 글</small></span></a></li>
+<li><a class="profile deep" style="--c:#36424b;--t:#fff" href="https://www.instagram.com/long.saseol/" target="_blank" rel="noopener noreferrer"><img src="assets/mark-saseol.png" alt=""><span><strong>long.saseol</strong><small>Instagram 글</small></span></a></li>
 <li><a class="profile" style="--c:#6ca09e;--t:#101418" href="https://www.instagram.com/_.jhj_draw/" target="_blank" rel="noopener noreferrer"><img src="assets/mark-draw.png" alt=""><span><strong>_.jhj_draw</strong><small>Instagram 그림</small></span></a></li>
 <li><a class="profile" style="--c:#ea333d;--t:#fff" href="https://www.youtube.com/channel/UC8VOeTXCptWWVQ81poPmzkg" target="_blank" rel="noopener noreferrer"><img src="assets/mark-youtube.png" alt=""><span><strong>JOO Hajin</strong><small>YouTube</small></span></a></li>
 <li><a class="profile pale" style="--c:#fff;--t:#101418" href="https://github.com/HajinJoo511" target="_blank" rel="noopener noreferrer"><img class="ring" src="assets/github.png?v=4" alt=""><span><strong>HajinJoo511</strong><small>GitHub</small></span></a></li>
