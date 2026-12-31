@@ -64,12 +64,12 @@ main[hidden]{display:none}
    그림은 바탕색(--c)과 이어지는 정사각형이라 카드 아래쪽에 붙이면 면 전체가 한 그림처럼 보인다. */
 .social{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,(100% - 70px)/6),1fr));gap:14px;list-style:none;margin:0;padding:0}
 .profile{position:relative;display:block;overflow:hidden;aspect-ratio:54/85.6;padding:15px 14px;border-radius:var(--r-l);background:var(--c);color:var(--t);text-decoration:none;transition:filter .15s}
-/* 유리 느낌: ::after는 왼쪽 위와 오른쪽 아래가 밝은 가장자리 빛, ::before는 그 빛이 안쪽으로 살짝 번진 것. 면에는 광택을 넣지 않는다. 흰 카드(.pale)는 흰 빛이 안 보여 회색으로 그린다. */
-.profile{--glow:255 255 255;--a:1;box-shadow:0 0 0 .5px rgb(0 0 0 / .14)}
-.profile.pale{--glow:20 26 36;--a:.34}
+/* 유리 느낌: ::after는 카드 끝에서 .5px 들인 가장 얇은 선(2배 화면에서 1픽셀)으로 왼쪽 위와 오른쪽 아래가 밝고, ::before는 거의 안 보일 만큼 옅은 광택. 더 들이거나 번짐을 더하면 엣지가 굵어 보이고, 끝에 딱 붙이면 라이트 화면에서 선이 바탕에 묻힌다. 흰 카드(.pale)는 흰 빛이 안 보여 회색으로 그린다. */
+.profile{--glow:255 255 255;--a:1;--gloss:linear-gradient(145deg,rgb(255 255 255 / .051),transparent 42%,transparent 78%,rgb(255 255 255 / .021));box-shadow:0 0 0 .5px rgb(0 0 0 / .14)}
+.profile.pale{--glow:20 26 36;--a:.34;--gloss:linear-gradient(145deg,transparent 45%,rgb(20 26 36 / .015))}
 .profile::before,.profile::after{content:"";position:absolute;z-index:1;border-radius:inherit;corner-shape:inherit;pointer-events:none}
-.profile::before{inset:0;box-shadow:inset 0 0 7px rgb(var(--glow) / calc(var(--a) * .32))}
-.profile::after{inset:1px;border:1.5px solid transparent;border-radius:calc(var(--r-l) - 1px);background:conic-gradient(from -32deg,rgb(var(--glow) / calc(var(--a) * .95)),rgb(var(--glow) / calc(var(--a) * .3)) 16%,rgb(var(--glow) / calc(var(--a) * .16)) 34%,rgb(var(--glow) / calc(var(--a) * .8)) 50%,rgb(var(--glow) / calc(var(--a) * .3)) 66%,rgb(var(--glow) / calc(var(--a) * .16)) 84%,rgb(var(--glow) / calc(var(--a) * .95))) border-box;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0) border-box}
+.profile::before{inset:0;background:var(--gloss)}
+.profile::after{inset:.5px;border:.5px solid transparent;border-radius:calc(var(--r-l) - .5px);background:conic-gradient(from -32deg,rgb(var(--glow) / calc(var(--a) * .95)),rgb(var(--glow) / calc(var(--a) * .3)) 16%,rgb(var(--glow) / calc(var(--a) * .16)) 34%,rgb(var(--glow) / calc(var(--a) * .8)) 50%,rgb(var(--glow) / calc(var(--a) * .3)) 66%,rgb(var(--glow) / calc(var(--a) * .16)) 84%,rgb(var(--glow) / calc(var(--a) * .95))) border-box;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0) border-box}
 .profile:hover{filter:brightness(.94)}
 .profile:active{filter:brightness(.87)}
 .profile img{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:1}
